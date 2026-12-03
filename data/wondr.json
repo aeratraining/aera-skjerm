@@ -1,0 +1,97 @@
+{
+ "oppdatert": "2026-12-03T11:25",
+ "dager": {
+  "2026-12-03": [
+   {
+    "f": "09:00",
+    "t": "09:55",
+    "n": "Styrke",
+    "i": "Magnus Fjeller",
+    "b": 14,
+    "p": 16
+   },
+   {
+    "f": "17:00",
+    "t": "17:55",
+    "n": "Styrke",
+    "i": "Johnny Eriksen",
+    "b": 6,
+    "p": 16
+   },
+   {
+    "f": "18:15",
+    "t": "19:10",
+    "n": "Styrke",
+    "i": "Johnny Eriksen",
+    "b": 6,
+    "p": 16
+   }
+  ],
+  "2026-12-04": [
+   {
+    "f": "09:00",
+    "t": "09:55",
+    "n": "Styrke & Kondisjon",
+    "i": "Silje Skjellaug",
+    "b": 16,
+    "p": 16,
+    "k": 1,
+    "kp": 5
+   },
+   {
+    "f": "10:15",
+    "t": "11:10",
+    "n": "Styrke & Kondisjon",
+    "i": "Silje Skjellaug",
+    "b": 12,
+    "p": 16
+   },
+   {
+    "f": "16:00",
+    "t": "16:55",
+    "n": "Styrke & Kondisjon",
+    "i": "Silje Skjellaug",
+    "b": 16,
+    "p": 16,
+    "k": 2,
+    "kp": 7
+   }
+  ],
+  "2026-12-07": [
+   {
+    "f": "09:00",
+    "t": "09:55",
+    "n": "Styrke",
+    "i": "Johnny Eriksen",
+    "b": 16,
+    "p": 16,
+    "k": 0,
+    "kp": 7
+   },
+   {
+    "f": "10:15",
+    "t": "11:10",
+    "n": "Styrke",
+    "i": "Johnny Eriksen",
+    "b": 7,
+    "p": 16
+   },
+   {
+    "f": "16:00",
+    "t": "16:55",
+    "n": "Styrke",
+    "i": "Silje Skjellaug",
+    "b": 2,
+    "p": 16
+   },
+   {
+    "f": "17:15",
+    "t": "18:10",
+    "n": "Styrke",
+    "i": "Silje Skjellaug",
+    "b": 8,
+    "p": 16
+   }
+  ]
+ }
+}

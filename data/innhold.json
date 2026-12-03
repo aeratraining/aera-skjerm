@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "sek": 12,
+  "vis": {
+    "idag": true,
+    "imorgen": true,
+    "okt": true,
+    "beskjed": true,
+    "pagang": true,
+    "budskap": true,
+    "milepael": true,
+    "gratulerer": true,
+    "start": true
+  },
+  "timeplan": {
+    "1": "",
+    "2": "",
+    "3": "",
+    "4": "",
+    "5": "",
+    "6": "",
+    "0": ""
+  },
+  "okt": {
+    "tittel": "",
+    "fokus": "",
+    "a": "",
+    "b": "",
+    "c": ""
+  },
+  "beskjeder": "",
+  "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.",
+  "gratulerer": {
+    "tittel": "Gratulerer med *dagen*",
+    "navn": ""
+  },
+  "milepael": {
+    "na": 120,
+    "mal": 150
+  },
+  "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*",
+  "start": {
+    "tittel": "Kjenner du noen som burde *begynne*?",
+    "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"
+  }
+}
