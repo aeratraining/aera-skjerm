@@ -295,6 +295,30 @@
   "varighet": {
     "uke": 30,
     "idag": 20,
-    "imorgen": 16
+    "imorgen": 16,
+    "medlem": 22
+  },
+  "medlemskap": {
+    "etikett": "Medlemskap · slik fungerer det",
+    "tittel": "Tren så mye du *vil*",
+    "kort": [
+      {
+        "navn": "Æra Basic",
+        "pris": "1 265",
+        "info": "8 timer i måneden"
+      },
+      {
+        "navn": "Æra Pro",
+        "pris": "1 540",
+        "info": "12 timer i måneden"
+      },
+      {
+        "navn": "Æra Unlimited",
+        "pris": "1 650",
+        "info": "Ubegrenset trening"
+      }
+    ],
+    "steg": "*Gratis* prøvetime | En vanlig gruppetime sammen med gjengen\nIntrokurs | 12 timer · 3 750 kr · ingen binding\nVelg medlemskap | Basic, Pro eller Unlimited",
+    "fakta": "Timene fylles på fra startdato hver måned\nEkstra time 150 kr i appen\nFrys hele måneder ved behov\nBook og lås opp døra i Wondr"
   }
 }
