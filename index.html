@@ -183,7 +183,7 @@ function nowO(){var d=new Date();if(!OSLO)return d;try{var o={};OSLO.formatToPar
  return new Date(+o.year,+o.month-1,+o.day,+o.hour%24,+o.minute,+o.second);}catch(e){return d;}}
 
 var S = {"v": 1, "sek": 12, "vis": {"idag": true, "imorgen": true, "okt": true, "beskjed": true, "pagang": true, "budskap": true, "milepael": true, "gratulerer": true, "start": true}, "timeplan": {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "0": ""}, "okt": {"tittel": "", "fokus": "", "a": "", "b": "", "c": ""}, "beskjeder": "", "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.", "gratulerer": {"tittel": "Gratulerer med *dagen*", "navn": ""}, "milepael": {"na": 120, "mal": 150}, "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*", "start": {"tittel": "Kjenner du noen som burde *begynne*?", "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"}};
-S.wondr={};S.felles={};var VERSJON=20;
+S.wondr={};S.felles={};var VERSJON=21;
 var DAYS = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 var MONTHS = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 var HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Æra Skjerm</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">';
@@ -324,7 +324,7 @@ function sUke(){var w=S.wondr&&S.wondr.dager;if(!w)return null;var t=nowO(),now=
 function sArr(){var A=S.arrangement;if(!A||!A.dato||!A.tittel)return null;var m=/(\d{4})-(\d{2})-(\d{2})/.exec(A.dato);if(!m)return null;
  var ev=new Date(+m[1],+m[2]-1,+m[3]),t=nowO(),td=new Date(t.getFullYear(),t.getMonth(),t.getDate());var dg=Math.round((ev-td)/86400000);if(dg<0)return null;
  var f=lines(A.fakta),ned=dg===0?'I <span class="acc">kveld</span>':dg===1?'I <span class="acc">morgen</span>':'<span class="acc">'+dg+'</span> dager igjen';
- return '<p class="mono eye">'+esc(A.etikett||'Arrangement')+'</p><div class="arr"><div><h1 class="hl t">'+accent(A.tittel)+'</h1><div class="facts">'+f.map(function(l){var p=parts(l);
+ return '<p class="mono eye">'+esc(A.etikett||'Arrangement')+'</p><div class="arr"><div><h1 class="hl t"'+(A.tittel.length<16?' style="font-size:136px"':'')+'>'+accent(A.tittel)+'</h1><div class="facts">'+f.map(function(l){var p=parts(l);
   return '<div class="fr"><p class="mono">'+esc(p[0])+'</p><b>'+accent(p.slice(1).join(' · '))+'</b></div>';}).join('')+'</div></div>'+
   '<div class="dato"><div class="dd1">'+ev.getDate()+'</div><div class="dd2">'+esc(MONTHS[ev.getMonth()])+'</div><p class="mono">'+esc(DAYS[ev.getDay()])+(A.tid?' · kl. '+esc(A.tid):'')+'</p><div class="ned">'+ned+'</div></div></div>';}
 function sMedlem(){var M=S.medlemskap;if(!M||!M.kort||!M.kort.length)return null;
