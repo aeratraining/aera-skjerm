@@ -76,11 +76,12 @@ body.idle,body.idle *{cursor:none}
 .evr p{margin:18px 0 0;font-size:34px;color:var(--taupe);line-height:1.35}
 /* Milepæl */
 .ms{flex:1;display:grid;grid-template-columns:760px 1fr;gap:90px;align-items:center}
-.bignum{font-family:Oswald,sans-serif;font-weight:600;font-size:400px;line-height:.8;letter-spacing:-.03em;color:var(--mk)}
+.bignum{font-family:Oswald,sans-serif;font-weight:600;font-size:340px;line-height:.8;letter-spacing:-.03em;color:var(--mk)}
 .ms .mono{margin-top:40px;color:var(--taupe);font-size:28px}
 .dots{display:grid;grid-template-columns:repeat(15,1fr);gap:18px}
 .dot{aspect-ratio:1;border-radius:50%;background:rgba(242,243,245,.16)}
 .dot.on{background:var(--mk)}
+.dot.ring{background:none;box-shadow:inset 0 0 0 3px var(--mk)}
 .rest{display:inline-block;margin-top:44px;background:var(--mk);color:var(--night);font-weight:700;font-size:40px;padding:14px 26px}
 /* Gratulerer */
 .names{display:flex;flex-wrap:wrap;gap:20px 64px;margin-top:60px}
@@ -127,7 +128,7 @@ body.act #editbtn{opacity:1;pointer-events:auto}
 </style></head><body><script id="app">
 {
 var S = {"v": 1, "sek": 12, "vis": {"idag": true, "imorgen": true, "okt": true, "beskjed": true, "pagang": true, "budskap": true, "milepael": true, "gratulerer": true, "start": true}, "timeplan": {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "0": ""}, "okt": {"tittel": "", "fokus": "", "a": "", "b": "", "c": ""}, "beskjeder": "", "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.", "gratulerer": {"tittel": "Gratulerer med *dagen*", "navn": ""}, "milepael": {"na": 120, "mal": 150}, "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*", "start": {"tittel": "Kjenner du noen som burde *begynne*?", "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"}};
-S.wondr={};S.felles={};var VERSJON=3;
+S.wondr={};S.felles={};var VERSJON=4;
 var DAYS = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 var MONTHS = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 var HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Æra Skjerm</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">';
@@ -215,10 +216,14 @@ function sPagang(){var ls=lines(S.pagang).slice(0,4);if(!ls.length)return null;
 var bIdx=0;
 function sBudskap(peek){var ls=lines(S.budskap);if(!ls.length)return null;var l=ls[(peek?bIdx:bIdx++)%ls.length];
  return '<p class="mono eye">Æra</p><div class="big"><h1 class="hl">'+accent(l)+'</h1></div>';}
-function sMilepael(){var na=+S.milepael.na||0, mal=+S.milepael.mal||0;if(!na||!mal)return null;
- var dots='';for(var i=0;i<mal;i++)dots+='<i class="dot'+(i<na?' on':'')+'"></i>';
- var rest=Math.max(0,mal-na);
- return '<p class="mono eye">Fellesskapet</p><div class="ms"><div><div class="bignum">'+na+'</div><p class="mono">av '+mal+' medlemmer</p>'+(rest?'<span class="rest">'+rest+' plasser igjen</span>':'<span class="rest">Fullt hus</span>')+'</div><div class="dots" style="grid-template-columns:repeat('+(mal>150?20:15)+',1fr)">'+dots+'</div></div>';}
+function sMilepael(){var m=S.milepael||{},a=+m.medlemmer||+m.na||0,b=+m.intro||0;if(!a)return null;
+ var tot=a+b,dots='';for(var k=0;k<tot;k++)dots+='<i class="dot'+(k<a?' on':' ring')+'"></i>';
+ var cols=tot>150?20:15;
+ return '<p class="mono eye">Fellesskapet'+(m.dato?' · per '+esc(m.dato):'')+'</p><div class="ms"><div><div class="bignum">'+tot+'</div><p class="mono">trener på Æra nå</p>'+
+  '<div class="facts" style="margin-top:40px">'+
+  '<div class="fr"><p class="mono" style="width:120px;color:var(--mk)">'+a+'</p><b>medlemmer</b></div>'+
+  (b?'<div class="fr"><p class="mono" style="width:120px;color:var(--mk)">'+b+'</p><b>på introkurs – på vei inn</b></div>':'')+
+  '</div></div><div class="dots" style="grid-template-columns:repeat('+cols+',1fr)">'+dots+'</div></div>';}
 function sGrat(){var n=lines(S.gratulerer.navn);var td=dkey(new Date());((S.felles&&S.felles.bursdag)||[]).forEach(function(b){if(b.dato===td&&n.indexOf(b.navn)<0)n.push(b.navn);});if(!n.length)return null;
  return '<p class="mono eye">Gratulerer</p><div class="big"><h1 class="hl" style="font-size:150px">'+accent(S.gratulerer.tittel||'Gratulerer')+'</h1><div class="names">'+n.map(function(x){return '<span class="hl">'+esc(x)+'</span>';}).join('')+'</div></div>';}
 function sStart(){var f=lines(S.start.fakta);if(!S.start.tittel&&!f.length)return null;
