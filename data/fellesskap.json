@@ -1,0 +1,27 @@
+{
+ "oppdatert": "2026-12-03T13:10",
+ "checkin": [
+  {
+   "navn": "Kjell Arne",
+   "dato": "2026-12-01"
+  },
+  {
+   "navn": "Hilde",
+   "dato": "2026-11-30"
+  },
+  {
+   "navn": "Line",
+   "dato": "2026-11-30"
+  },
+  {
+   "navn": "Sten",
+   "dato": "2026-11-30"
+  }
+ ],
+ "bursdag": [
+  {
+   "navn": "Per Morten",
+   "dato": "2026-12-02"
+  }
+ ]
+}

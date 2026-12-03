@@ -10,7 +10,8 @@
     "budskap": true,
     "milepael": true,
     "gratulerer": true,
-    "start": true
+    "start": true,
+    "checkin": true
   },
   "timeplan": {
     "1": "",

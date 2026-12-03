@@ -119,7 +119,7 @@ body.act #editbtn{opacity:1;pointer-events:auto}
 </style></head><body><script id="app">
 {
 var S = {"v": 1, "sek": 12, "vis": {"idag": true, "imorgen": true, "okt": true, "beskjed": true, "pagang": true, "budskap": true, "milepael": true, "gratulerer": true, "start": true}, "timeplan": {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "0": ""}, "okt": {"tittel": "", "fokus": "", "a": "", "b": "", "c": ""}, "beskjeder": "", "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.", "gratulerer": {"tittel": "Gratulerer med *dagen*", "navn": ""}, "milepael": {"na": 120, "mal": 150}, "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*", "start": {"tittel": "Kjenner du noen som burde *begynne*?", "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"}};
-S.wondr={};
+S.wondr={};S.felles={};var VERSJON=2;
 var DAYS = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 var MONTHS = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 var HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Æra Skjerm</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">';
@@ -211,17 +211,22 @@ function sMilepael(){var na=+S.milepael.na||0, mal=+S.milepael.mal||0;if(!na||!m
  var dots='';for(var i=0;i<mal;i++)dots+='<i class="dot'+(i<na?' on':'')+'"></i>';
  var rest=Math.max(0,mal-na);
  return '<p class="mono eye">Fellesskapet</p><div class="ms"><div><div class="bignum">'+na+'</div><p class="mono">av '+mal+' medlemmer</p>'+(rest?'<span class="rest">'+rest+' plasser igjen</span>':'<span class="rest">Fullt hus</span>')+'</div><div class="dots" style="grid-template-columns:repeat('+(mal>150?20:15)+',1fr)">'+dots+'</div></div>';}
-function sGrat(){var n=lines(S.gratulerer.navn);if(!n.length)return null;
+function sGrat(){var n=lines(S.gratulerer.navn);var td=dkey(new Date());((S.felles&&S.felles.bursdag)||[]).forEach(function(b){if(b.dato===td&&n.indexOf(b.navn)<0)n.push(b.navn);});if(!n.length)return null;
  return '<p class="mono eye">Gratulerer</p><div class="big"><h1 class="hl" style="font-size:150px">'+accent(S.gratulerer.tittel||'Gratulerer')+'</h1><div class="names">'+n.map(function(x){return '<span class="hl">'+esc(x)+'</span>';}).join('')+'</div></div>';}
 function sStart(){var f=lines(S.start.fakta);if(!S.start.tittel&&!f.length)return null;
  return '<p class="mono eye">Slik starter du</p><div class="big" style="justify-content:flex-start"><h1 class="hl" style="font-size:118px">'+accent(S.start.tittel)+'</h1><div class="facts">'+f.map(function(l){var p=parts(l);
   return '<div class="fr"><p class="mono">'+esc(p[0])+'</p><b>'+esc(p.slice(1).join(' · '))+'</b></div>';}).join('')+'</div></div>';}
 
+function sCheckin(){var c=(S.felles&&S.felles.checkin)||[];if(!c.length)return null;
+ var t=new Date(),lim=dkey(new Date(t.getFullYear(),t.getMonth(),t.getDate()-7));
+ var n=[];c.forEach(function(x){if(x.dato>=lim&&n.indexOf(x.navn)<0)n.push(x.navn);});if(!n.length)return null;n=n.slice(0,10);
+ var fs=n.length>6?96:120;
+ return '<p class="mono eye">Milepæl · siste 7 dager</p><div class="big" style="justify-content:flex-start"><h1 class="hl" style="font-size:150px"><span class="acc">50</span> timer på Æra</h1><div class="names">'+n.map(function(x){return '<span class="hl" style="font-size:'+fs+'px">'+esc(x)+'</span>';}).join('<span class="hl" style="font-size:'+fs+'px;color:var(--mk)">·</span>')+'</div><p class="b" style="font-size:38px;color:var(--taupe);margin-top:56px">Femti ganger møtt opp. Det er det som gjør deg sterk.</p></div>';}
 function playlist(){var v=S.vis,L=[];
  if(v.idag)L.push(sIdag); if(v.imorgen)L.push(sImorgen); if(v.okt)L.push(sOkt);
  if(v.beskjed)lines(S.beskjeder).forEach(function(l){L.push(function(){return sBeskjed(l);});});
  if(v.pagang)L.push(sPagang); if(v.budskap)L.push(sBudskap); if(v.milepael)L.push(sMilepael);
- if(v.gratulerer)L.push(sGrat); if(v.start)L.push(sStart);
+ if(v.gratulerer)L.push(sGrat); if(v.checkin!==false)L.push(sCheckin); if(v.start)L.push(sStart);
  return L;}
 
 var pos=-1, timer=null, cur=null;
@@ -247,8 +252,10 @@ function act(){document.body.classList.add('act');document.body.classList.remove
 
 /* Data fra GitHub: innhold.json (redigerbart) og wondr.json (hentes automatisk) */
 function getJSON(u){return fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
-function load(){return Promise.all([getJSON('data/innhold.json'),getJSON('data/wondr.json')]).then(function(r){
- if(r[0]&&r[0].vis){var w=S.wondr;S=r[0];S.wondr=w;}
+function load(){return Promise.all([getJSON('data/innhold.json'),getJSON('data/wondr.json'),getJSON('data/fellesskap.json'),getJSON('data/versjon.json')]).then(function(r){
+ if(r[3]&&r[3].v>VERSJON){try{location.reload();}catch(e){}return;}
+ if(r[2])S.felles=r[2];
+ if(r[0]&&r[0].vis){var w=S.wondr,f=S.felles;S=r[0];S.wondr=w;S.felles=f;}
  if(r[1]&&r[1].dager)S.wondr=r[1];});}
 var started=false;
 function start(){if(!started){started=true;show();}}
