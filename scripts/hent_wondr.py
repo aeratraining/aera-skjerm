@@ -51,6 +51,17 @@ JS = r"""
 """
 
 
+OKT_JS = r"""
+() => {
+  const h = Array.from(document.querySelectorAll('h1,h2,h3,h5,h6'))
+    .find(x => /^dagens\s+økt$/i.test(x.textContent.trim()));
+  if (!h) return null;
+  const p = h.parentElement.querySelector('p');
+  return (p ? p.innerText : h.parentElement.innerText.replace(h.textContent, '')).trim();
+}
+"""
+
+
 def parse_day(h, today):
     m = re.search(r"(\d{1,2})\.?\s+([a-zæøå]{3})", (h or "").lower())
     if not m or m.group(2) not in MND:
@@ -77,6 +88,13 @@ def main():
             if btn.count():
                 btn.first.click()
         pg.wait_for_selector('[aria-label^="Aktivitet "]', timeout=30000)
+        okt_txt = None
+        try:
+            pg.get_by_text("Dagens økt", exact=True).first.click(timeout=5000)
+            pg.wait_for_timeout(1500)
+            okt_txt = pg.evaluate(OKT_JS)
+        except Exception as e:
+            print("Fant ikke dagens økt:", e)
         more = pg.get_by_role("button", name="Hente flere")
         if more.count():
             more.first.click()
@@ -105,6 +123,10 @@ def main():
     for v in dager.values():
         v.sort(key=lambda x: x["f"])
     data = {"oppdatert": now.strftime("%Y-%m-%dT%H:%M"), "dager": dict(sorted(dager.items()))}
+    if okt_txt:
+        linjer = [" ".join(l.split()) for l in okt_txt.splitlines() if l.strip()]
+        if linjer:
+            data["okt"] = {"dato": today.isoformat(), "linjer": linjer}
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Oppdatert: {n} timer over {len(dager)} dager.")
 
