@@ -295,7 +295,8 @@
     "uke": 30,
     "idag": 20,
     "imorgen": 16,
-    "medlem": 22
+    "medlem": 22,
+    "regler": 30
   },
   "medlemskap": {
     "etikett": "Medlemskap · slik fungerer det",
@@ -326,5 +327,10 @@
   ],
   "okt_titler": {
     "fredag": "Hyrox"
+  },
+  "regler": {
+    "etikett": "Trivselsregler",
+    "tittel": "Sånn har vi det på *Æra*",
+    "punkter": "Rene innesko | Rent treningstøy og rene sko inne. Uteskoene står på skohylla.\nTørk og rydd | Tørk bort svette fra benker, matter og utstyr. Rydd på plass.\nDropp parfymen | Noen reagerer på sterke dufter. Vis hensyn.\nKom i god tid | Vær klar når coachen starter økta.\nBook i Wondr | Bookingen åpner 5 dager før. Kan du ikke? Meld deg av tidlig, så får noen andre plassen.\nVenteliste | Følg med i Wondr, og meld deg av ventelista hvis du ikke kan likevel.\nHeie på hverandre | Si hei, gi plass og heie på hverandre. God stemning skaper vi *sammen*."
   }
 }
