@@ -143,7 +143,7 @@ function nowO(){var d=new Date();if(!OSLO)return d;try{var o={};OSLO.formatToPar
  return new Date(+o.year,+o.month-1,+o.day,+o.hour%24,+o.minute,+o.second);}catch(e){return d;}}
 
 var S = {"v": 1, "sek": 12, "vis": {"idag": true, "imorgen": true, "okt": true, "beskjed": true, "pagang": true, "budskap": true, "milepael": true, "gratulerer": true, "start": true}, "timeplan": {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "0": ""}, "okt": {"tittel": "", "fokus": "", "a": "", "b": "", "c": ""}, "beskjeder": "", "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.", "gratulerer": {"tittel": "Gratulerer med *dagen*", "navn": ""}, "milepael": {"na": 120, "mal": 150}, "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*", "start": {"tittel": "Kjenner du noen som burde *begynne*?", "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"}};
-S.wondr={};S.felles={};var VERSJON=15;
+S.wondr={};S.felles={};var VERSJON=16;
 var DAYS = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 var MONTHS = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 var HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Æra Skjerm</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">';
@@ -253,15 +253,30 @@ function sReise(){var r=S.reise;if(!r||!r.tittel)return null;var f=lines(r.fakta
  return '<p class="mono eye">'+esc(r.etikett||'Treningsreise')+'</p><div class="reise"><div><h1 class="hl t">'+accent(r.tittel)+'</h1><div class="facts">'+f.map(function(l){var p=parts(l);
   return '<div class="fr"><p class="mono">'+esc(p[0])+'</p><b>'+esc(p.slice(1).join(' · '))+'</b></div>';}).join('')+'</div></div>'+
   (r.bilde?'<div class="ph"><img src="'+esc(r.bilde)+'" alt=""><p class="mono cap">'+esc(r.bildetekst||'')+'</p></div>':'')+'</div>';}
-var fIdx=0;
-function sFoto(peek){var b=(S.bilder||[]).filter(function(x){return x&&(x.fil||(x.filer&&x.filer.length));});if(!b.length)return null;var x=b[(peek?fIdx:fIdx++)%b.length];
+var fIdx=0,fixIdx=0,rndTurn=0,recent=[],nextRnd=null;
+function pre(x){if(!x)return;(x.filer||[x.fil]).forEach(function(f){if(f){var im=new Image();im.src=f;}});}
+function pickFrom(arr,n){var c=arr.filter(function(x){return recent.indexOf(x)<0;});if(c.length<n)c=arr.slice();
+ for(var i=c.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=c[i];c[i]=c[j];c[j]=t;}
+ var r=c.slice(0,n);recent=recent.concat(r).slice(-30);return r;}
+function pickRnd(){var B=S.bildebank;if(!B)return null;
+ if(B.liggende&&B.liggende.length&&Math.random()<0.15)return {fil:pickFrom(B.liggende,1)[0],fokus:'center 40%'};
+ var g=[];if(B.farge&&B.farge.length>=3)g.push(B.farge);if(B.sh&&B.sh.length>=3)g.push(B.sh);if(!g.length)return null;
+ var tot=0;g.forEach(function(a){tot+=a.length;});var r=Math.random()*tot,k=0;while(k<g.length-1&&r>=g[k].length){r-=g[k].length;k++;}
+ return {filer:pickFrom(g[k],3)};}
+function sFoto(peek){var b=(S.bilder||[]).filter(function(x){return x&&(x.fil||(x.filer&&x.filer.length));});
+ var hasR=!!(S.bildebank&&((S.bildebank.farge||[]).length+(S.bildebank.sh||[]).length));
+ if(!b.length&&!hasR)return null;if(peek)return 'ok';
+ var x,useR=hasR&&(!b.length||(rndTurn++%2===1));
+ if(useR){x=nextRnd||pickRnd();nextRnd=pickRnd();pre(nextRnd);}
+ else{x=b[fixIdx++%b.length];pre(b[fixIdx%b.length]);}
+ if(!x)return null;
  var pic=x.filer?'<div class="tri">'+x.filer.slice(0,3).map(function(f){return '<div><img src="'+esc(f)+'" alt=""></div>';}).join('')+'</div>':'<img src="'+esc(x.fil)+'" alt="" style="object-position:'+esc(x.fokus||'center')+'">';
  return '<div class="foto">'+pic+'<div class="ft">'+(x.etikett?'<p class="mono eye">'+esc(x.etikett)+'</p>':'')+(x.tekst?'<h1 class="hl">'+accent(x.tekst)+'</h1>':'')+'</div></div>';}
 function playlist(){var v=S.vis,L=[];
  if(v.idag)L.push(sIdag); if(v.imorgen)L.push(sImorgen); if(v.okt)L.push(sOkt); if(v.bilder!==false)L.push(sFoto);
  if(v.beskjed)lines(S.beskjeder).forEach(function(l){L.push(function(){return sBeskjed(l);});});
  if(v.reise!==false)L.push(sReise); if(v.pagang)L.push(sPagang); if(v.budskap)L.push(sBudskap); if(v.bilder!==false)L.push(sFoto); if(v.milepael)L.push(sMilepael);
- if(v.gratulerer)L.push(sGrat); if(v.bilder!==false)L.push(sFoto); if(v.checkin!==false)L.push(sCheckin); if(v.start)L.push(sStart);
+ if(v.gratulerer)L.push(sGrat); if(v.bilder!==false)L.push(sFoto); if(v.checkin!==false)L.push(sCheckin); if(v.start)L.push(sStart); if(v.bilder!==false)L.push(sFoto);
  return L;}
 
 var pos=-1, timer=null, cur=null;
