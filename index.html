@@ -139,7 +139,7 @@ body.act #editbtn{opacity:1;pointer-events:auto}
 </style></head><body><script id="app">
 {
 var S = {"v": 1, "sek": 12, "vis": {"idag": true, "imorgen": true, "okt": true, "beskjed": true, "pagang": true, "budskap": true, "milepael": true, "gratulerer": true, "start": true}, "timeplan": {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "0": ""}, "okt": {"tittel": "", "fokus": "", "a": "", "b": "", "c": ""}, "beskjeder": "", "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.", "gratulerer": {"tittel": "Gratulerer med *dagen*", "navn": ""}, "milepael": {"na": 120, "mal": 150}, "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*", "start": {"tittel": "Kjenner du noen som burde *begynne*?", "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"}};
-S.wondr={};S.felles={};var VERSJON=13;
+S.wondr={};S.felles={};var VERSJON=14;
 var DAYS = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 var MONTHS = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 var HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Æra Skjerm</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">';
@@ -237,8 +237,8 @@ function sMilepael(){var m=S.milepael||{},a=+m.medlemmer||+m.na||0,mal=+m.mal||0
 function sGrat(){var n=lines(S.gratulerer.navn);var td=dkey(new Date());((S.felles&&S.felles.bursdag)||[]).forEach(function(b){if(b.dato===td&&n.indexOf(b.navn)<0)n.push(b.navn);});if(!n.length)return null;
  return '<p class="mono eye">Gratulerer</p><div class="big"><h1 class="hl" style="font-size:150px">'+accent(S.gratulerer.tittel||'Gratulerer')+'</h1><div class="names">'+n.map(function(x){return '<span class="hl">'+esc(x)+'</span>';}).join('')+'</div></div>';}
 function sStart(){var f=lines(S.start.fakta);if(!S.start.tittel&&!f.length)return null;
- return '<p class="mono eye">Slik starter du</p><div class="big" style="justify-content:flex-start"><h1 class="hl" style="font-size:118px">'+accent(S.start.tittel)+'</h1><div class="facts">'+f.map(function(l){var p=parts(l);
-  return '<div class="fr"><p class="mono">'+esc(p[0])+'</p><b>'+esc(p.slice(1).join(' · '))+'</b></div>';}).join('')+'</div></div>';}
+ return '<p class="mono eye">Slik starter du</p><div class="big" style="justify-content:flex-start"><h1 class="hl" style="font-size:104px">'+accent(S.start.tittel)+'</h1><div class="facts">'+f.map(function(l){var p=parts(l);
+  return '<div class="fr"><p class="mono">'+esc(p[0])+'</p><b>'+accent(p.slice(1).join(' · '))+'</b></div>';}).join('')+'</div></div>';}
 
 function sCheckin(){var c=(S.felles&&S.felles.checkin)||[];if(!c.length)return null;
  var t=new Date(),lim=dkey(new Date(t.getFullYear(),t.getMonth(),t.getDate()-7));
