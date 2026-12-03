@@ -15,17 +15,18 @@ body.idle,body.idle *{cursor:none}
 .acc{color:var(--mk)}
 .hl{font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase;line-height:.88;letter-spacing:-.01em;margin:0}
 .rail{position:absolute;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center;gap:40px;z-index:3}
-.rail.top{top:26px}.rail.bot{bottom:48px}
-.clock{display:flex;align-items:baseline;gap:30px}
-.clock b{font-family:Oswald,sans-serif;font-weight:600;font-size:112px;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.clock .sec{color:var(--mk);font-size:.62em;margin-left:4px}
+.rail.top{top:18px}.rail.bot{bottom:48px}
+.clock{display:flex;align-items:center;gap:40px}
+.dd{text-align:right}.dd .wd{display:block;font-family:Oswald,sans-serif;font-weight:600;font-size:60px;line-height:1;text-transform:uppercase;letter-spacing:-.005em}.dd .mono{font-size:30px;color:var(--lg);margin-top:10px;letter-spacing:.16em}
+.clock b{font-family:Oswald,sans-serif;font-weight:600;font-size:136px;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock .sek{color:var(--mk);font-size:.62em;margin-left:4px}
 .rail.top{text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .prog{flex:1;display:flex;gap:8px;max-width:560px}
 .prog i{flex:1;height:3px;background:var(--hair);position:relative;overflow:hidden}
 .prog i u{position:absolute;inset:0;width:0;background:var(--mk)}
 .prog i.done u{width:100%}
 .rule{position:absolute;left:96px;right:96px;height:1px;background:var(--hair)}
-#slides{position:absolute;left:96px;right:96px;top:186px;bottom:140px}
+#slides{position:absolute;left:96px;right:96px;top:204px;bottom:140px}
 .sl{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;display:flex;flex-direction:column}
 .sl.on{opacity:1}
 .eye{color:var(--mk);margin-bottom:34px}
@@ -95,7 +96,7 @@ body.idle,body.idle *{cursor:none}
 .fr b{font-size:40px;font-weight:500}
 .empty{flex:1;display:flex;flex-direction:column;justify-content:center}
 /* Fullskjermsfoto */
-.foto{position:absolute;left:-96px;right:-96px;top:-186px;bottom:-140px;overflow:hidden;background:#000}
+.foto{position:absolute;left:-96px;right:-96px;top:-204px;bottom:-140px;overflow:hidden;background:#000}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05)}
 .foto:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,13,13,.8) 0%,rgba(13,13,13,0) 22%),linear-gradient(to top,rgba(13,13,13,.9) 0%,rgba(13,13,13,.45) 12%,rgba(13,13,13,0) 24%)}
 .foto .ft{position:absolute;left:96px;right:96px;bottom:170px;z-index:2}
@@ -138,7 +139,7 @@ body.act #editbtn{opacity:1;pointer-events:auto}
 </style></head><body><script id="app">
 {
 var S = {"v": 1, "sek": 12, "vis": {"idag": true, "imorgen": true, "okt": true, "beskjed": true, "pagang": true, "budskap": true, "milepael": true, "gratulerer": true, "start": true}, "timeplan": {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "0": ""}, "okt": {"tittel": "", "fokus": "", "a": "", "b": "", "c": ""}, "beskjeder": "", "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.", "gratulerer": {"tittel": "Gratulerer med *dagen*", "navn": ""}, "milepael": {"na": 120, "mal": 150}, "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*", "start": {"tittel": "Kjenner du noen som burde *begynne*?", "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"}};
-S.wondr={};S.felles={};var VERSJON=12;
+S.wondr={};S.felles={};var VERSJON=13;
 var DAYS = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 var MONTHS = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 var HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Æra Skjerm</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">';
@@ -151,8 +152,8 @@ function mins(s){var m=/(\d{1,2})[:.](\d{2})/.exec(s);return m?(+m[1])*60+(+m[2]
 
 /* Scene */
 document.body.insertAdjacentHTML('afterbegin',
- '<div id="stage"><div class="rail top"><p class="mono">Æra Training · Tønsberg</p><div class="clock"><p class="mono" id="date" style="color:var(--taupe)"></p><b><span id="time"></span><span id="sec" class="sec"></span></b></div></div>'+
- '<div class="rule" style="top:156px"></div><div id="slides"></div><div class="rule" style="bottom:116px"></div>'+
+ '<div id="stage"><div class="rail top"><p class="mono">Æra Training · Tønsberg</p><div class="clock"><div class="dd"><span id="wd" class="wd"></span><p class="mono" id="date"></p></div><b><span id="time"></span><span id="sec" class="sek"></span></b></div></div>'+
+ '<div class="rule" style="top:176px"></div><div id="slides"></div><div class="rule" style="bottom:116px"></div>'+
  '<div class="rail bot"><p class="mono" style="color:var(--taupe)">Stensarmen 16 B · Tønsberg</p><div class="prog" id="prog"></div><p class="mono acc">Verv en venn og få t-skjorte</p></div></div>'+
  '<button id="editbtn" type="button">FULLSKJERM</button>');
 var stage=document.getElementById('stage'), box=document.getElementById('slides'), prog=document.getElementById('prog');
@@ -163,7 +164,7 @@ window.addEventListener('resize',fit);fit();
 function tick(){var d=new Date();
  document.getElementById('time').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
  document.getElementById('sec').textContent=':'+('0'+d.getSeconds()).slice(-2);
- document.getElementById('date').textContent=DAYS[d.getDay()]+' '+d.getDate()+'. '+MONTHS[d.getMonth()];}
+ document.getElementById('wd').textContent=DAYS[d.getDay()];document.getElementById('date').textContent=d.getDate()+'. '+MONTHS[d.getMonth()]+' '+d.getFullYear();}
 tick();setInterval(tick,1000);
 
 /* Wondr-data */
@@ -188,7 +189,7 @@ function sIdag(){
   else if(r.st!=null&&now>=r.st) chip='<span class="chip ol">PÅGÅR</span>';
   else if(!nextDone&&r.st!=null){nextDone=true;chip='<span class="chip">NESTE</span>';}
   return '<div class="row '+cls+'" style="height:'+h+'px"><div class="t'+(chip&&cls!=='past'?' acc':'')+'" style="font-size:'+Math.round(fs*1.15)+'px;width:330px">'+esc(r.t)+'</div><div class="n" style="font-size:'+fs+'px">'+esc(r.n)+(r.c?'<div class="mono c">'+esc(r.c)+'</div>':'')+'</div>'+chip+(r.w?meter(r.w):'')+'</div>';}).join('');
- return '<p class="mono eye">I dag på Æra</p><div class="today"><div class="th"><h1 class="hl dayname">'+esc(DAYS[d.getDay()])+'</h1><div><p class="mono daysub">'+rows.length+' '+(rows.length===1?'time':'timer')+' · book i Wondr</p>'+(w?'<p class="mono stamp daysub">'+esc(stampTxt())+'</p>':'')+'</div></div><div class="rows" style="justify-content:flex-start">'+html+'</div></div>';
+ return '<p class="mono eye">Timeplan</p><div class="today"><div class="th"><h1 class="hl dayname">I dag</h1><div><p class="mono daysub">'+rows.length+' '+(rows.length===1?'time':'timer')+' · book i Wondr</p>'+(w?'<p class="mono stamp daysub">'+esc(stampTxt())+'</p>':'')+'</div></div><div class="rows" style="justify-content:flex-start">'+html+'</div></div>';
 }
 function sImorgen(){
  var t=new Date(), key=null, d=null;
