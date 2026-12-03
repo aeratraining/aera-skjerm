@@ -1,9 +1,12 @@
 name: Hent timeplan fra Wondr
 
+# Én jobb går i løkke og henter Wondr hvert 10. minutt i opptil ~5,5 timer.
+# Tidsplanen under er bare «startknapper»: kommer en ny start mens en løkke går,
+# venter den i kø og tar over når løkka er ferdig. Slik blir dekningen jevn selv
+# om GitHub hopper over enkelte planlagte kjøringer.
 on:
   schedule:
-    # Hvert 15. minutt, 05–21 UTC (06–22 norsk vintertid, 07–23 sommertid)
-    - cron: "*/15 5-21 * * *"
+    - cron: "7,37 4-20 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -16,7 +19,7 @@ concurrency:
 jobs:
   hent:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,11 +29,22 @@ jobs:
         run: |
           pip install playwright==1.48.0
           python -m playwright install --with-deps chromium
-      - name: Hent timeplan
-        run: python scripts/hent_wondr.py
-      - name: Lagre hvis endret
+      - name: Hent i løkke
+        env:
+          TZ: Europe/Oslo
         run: |
           git config user.name "aera-skjerm-bot"
           git config user.email "aera-skjerm-bot@users.noreply.github.com"
-          git add data/wondr.json
-          git diff --cached --quiet || (git commit -m "Wondr: oppdatert timeplan" && (git push || (git pull --rebase && git push)))
+          start=$(date +%s)
+          while true; do
+            h=$(date +%H)
+            if [ "$h" -ge 22 ] || [ "$h" -lt 5 ]; then echo "Utenfor åpningstid ($h) – stopper."; break; fi
+            git pull -q --rebase origin main || true
+            if python scripts/hent_wondr.py; then
+              git add data/wondr.json
+              git diff --cached --quiet || (git commit -q -m "Wondr: oppdatert timeplan" && (git push -q || (git pull -q --rebase origin main && git push -q)))
+            fi
+            now=$(date +%s)
+            if [ $((now - start)) -gt 19800 ]; then echo "Tidsgrense nådd – neste start tar over."; break; fi
+            sleep 600
+          done
