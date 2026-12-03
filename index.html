@@ -99,6 +99,9 @@ body.idle,body.idle *{cursor:none}
 .foto:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,13,13,.8) 0%,rgba(13,13,13,0) 22%),linear-gradient(to top,rgba(13,13,13,.96) 0%,rgba(13,13,13,.78) 30%,rgba(13,13,13,0) 62%)}
 .foto .ft{position:absolute;left:96px;right:96px;bottom:170px;z-index:2}
 .foto .ft .hl{font-size:110px;max-width:1500px}
+.foto .tri{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--night)}
+.foto .tri div{position:relative;overflow:hidden}
+.foto .tri img{object-position:center 30%}
 /* Treningsreise */
 .reise{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 700px;gap:80px;min-height:0}
 .reise .ph{position:relative;overflow:hidden;background:#000}
@@ -134,7 +137,7 @@ body.act #editbtn{opacity:1;pointer-events:auto}
 </style></head><body><script id="app">
 {
 var S = {"v": 1, "sek": 12, "vis": {"idag": true, "imorgen": true, "okt": true, "beskjed": true, "pagang": true, "budskap": true, "milepael": true, "gratulerer": true, "start": true}, "timeplan": {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "0": ""}, "okt": {"tittel": "", "fokus": "", "a": "", "b": "", "c": ""}, "beskjeder": "", "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.", "gratulerer": {"tittel": "Gratulerer med *dagen*", "navn": ""}, "milepael": {"na": 120, "mal": 150}, "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*", "start": {"tittel": "Kjenner du noen som burde *begynne*?", "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"}};
-S.wondr={};S.felles={};var VERSJON=8;
+S.wondr={};S.felles={};var VERSJON=9;
 var DAYS = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 var MONTHS = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 var HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Æra Skjerm</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">';
@@ -245,13 +248,14 @@ function sReise(){var r=S.reise;if(!r||!r.tittel)return null;var f=lines(r.fakta
   return '<div class="fr"><p class="mono">'+esc(p[0])+'</p><b>'+esc(p.slice(1).join(' · '))+'</b></div>';}).join('')+'</div></div>'+
   (r.bilde?'<div class="ph"><img src="'+esc(r.bilde)+'" alt=""><p class="mono cap">'+esc(r.bildetekst||'')+'</p></div>':'')+'</div>';}
 var fIdx=0;
-function sFoto(peek){var b=(S.bilder||[]).filter(function(x){return x&&x.fil;});if(!b.length)return null;var x=b[(peek?fIdx:fIdx++)%b.length];
- return '<div class="foto"><img src="'+esc(x.fil)+'" alt="" style="object-position:'+esc(x.fokus||'center')+'"><div class="ft">'+(x.etikett?'<p class="mono eye">'+esc(x.etikett)+'</p>':'')+(x.tekst?'<h1 class="hl">'+accent(x.tekst)+'</h1>':'')+'</div></div>';}
+function sFoto(peek){var b=(S.bilder||[]).filter(function(x){return x&&(x.fil||(x.filer&&x.filer.length));});if(!b.length)return null;var x=b[(peek?fIdx:fIdx++)%b.length];
+ var pic=x.filer?'<div class="tri">'+x.filer.slice(0,3).map(function(f){return '<div><img src="'+esc(f)+'" alt=""></div>';}).join('')+'</div>':'<img src="'+esc(x.fil)+'" alt="" style="object-position:'+esc(x.fokus||'center')+'">';
+ return '<div class="foto">'+pic+'<div class="ft">'+(x.etikett?'<p class="mono eye">'+esc(x.etikett)+'</p>':'')+(x.tekst?'<h1 class="hl">'+accent(x.tekst)+'</h1>':'')+'</div></div>';}
 function playlist(){var v=S.vis,L=[];
  if(v.idag)L.push(sIdag); if(v.imorgen)L.push(sImorgen); if(v.okt)L.push(sOkt);
  if(v.beskjed)lines(S.beskjeder).forEach(function(l){L.push(function(){return sBeskjed(l);});});
  if(v.reise!==false)L.push(sReise); if(v.pagang)L.push(sPagang); if(v.budskap)L.push(sBudskap); if(v.bilder!==false)L.push(sFoto); if(v.milepael)L.push(sMilepael);
- if(v.gratulerer)L.push(sGrat); if(v.checkin!==false)L.push(sCheckin); if(v.start)L.push(sStart);
+ if(v.gratulerer)L.push(sGrat); if(v.bilder!==false)L.push(sFoto); if(v.checkin!==false)L.push(sCheckin); if(v.start)L.push(sStart);
  return L;}
 
 var pos=-1, timer=null, cur=null;

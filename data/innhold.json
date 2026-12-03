@@ -56,10 +56,55 @@
   },
   "bilder": [
     {
-      "fil": "img/treningsreise-nov-2026-stor.jpg",
-      "etikett": "Gran Canaria · november 2026",
-      "tekst": "Trening er bedre *sammen*",
-      "fokus": "center 62%"
+      "filer": [
+        "img/foto/1968.jpg",
+        "img/foto/1981.jpg",
+        "img/foto/2003.jpg"
+      ],
+      "etikett": "Medlemmer",
+      "tekst": "Her trener vi med *glede*"
+    },
+    {
+      "filer": [
+        "img/foto/2006.jpg",
+        "img/foto/2008.jpg",
+        "img/foto/2011.jpg"
+      ],
+      "etikett": "Styrke",
+      "tekst": "Sterk i *alle* aldre"
+    },
+    {
+      "filer": [
+        "img/foto/1987.jpg",
+        "img/foto/1992.jpg",
+        "img/foto/2001.jpg"
+      ],
+      "etikett": "Æra Kick-off",
+      "tekst": "Hver økt er *planlagt*"
+    },
+    {
+      "filer": [
+        "img/foto/2015.jpg",
+        "img/foto/2024.jpg",
+        "img/foto/2030.jpg"
+      ],
+      "etikett": "Coaching",
+      "tekst": "Teknikk *før* tempo"
+    },
+    {
+      "fil": "img/foto/2037.jpg",
+      "fokus": "center 35%",
+      "etikett": "Trenerne",
+      "tekst": "Trenere som *ser* deg"
+    },
+    {
+      "filer": [
+        "img/foto/2022.jpg",
+        "img/foto/2035.jpg",
+        "img/foto/1979.jpg"
+      ],
+      "etikett": "Fellesskap",
+      "tekst": "Alle starter *likt*"
     }
   ]
 }
