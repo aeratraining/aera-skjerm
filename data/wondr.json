@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-03T11:25",
+ "oppdatert": "2026-12-03T12:29",
  "dager": {
   "2026-12-03": [
    {
@@ -14,15 +14,15 @@
     "f": "17:00",
     "t": "17:55",
     "n": "Styrke",
-    "i": "Johnny Eriksen",
-    "b": 6,
+    "i": "Johnny  Eriksen",
+    "b": 5,
     "p": 16
    },
    {
     "f": "18:15",
     "t": "19:10",
     "n": "Styrke",
-    "i": "Johnny Eriksen",
+    "i": "Johnny  Eriksen",
     "b": 6,
     "p": 16
    }
@@ -43,7 +43,7 @@
     "t": "11:10",
     "n": "Styrke & Kondisjon",
     "i": "Silje Skjellaug",
-    "b": 12,
+    "b": 13,
     "p": 16
    },
    {
@@ -62,7 +62,7 @@
     "f": "09:00",
     "t": "09:55",
     "n": "Styrke",
-    "i": "Johnny Eriksen",
+    "i": "Johnny  Eriksen",
     "b": 16,
     "p": 16,
     "k": 0,
@@ -72,7 +72,7 @@
     "f": "10:15",
     "t": "11:10",
     "n": "Styrke",
-    "i": "Johnny Eriksen",
+    "i": "Johnny  Eriksen",
     "b": 7,
     "p": 16
    },
@@ -90,6 +90,66 @@
     "n": "Styrke",
     "i": "Silje Skjellaug",
     "b": 8,
+    "p": 16
+   }
+  ],
+  "2026-12-08": [
+   {
+    "f": "09:00",
+    "t": "09:55",
+    "n": "Styrke & Kondisjon",
+    "i": "Magnus Fjeller",
+    "b": 3,
+    "p": 16
+   },
+   {
+    "f": "17:00",
+    "t": "17:55",
+    "n": "Styrke & Kondisjon",
+    "i": "Marie Eikemo  Larsen",
+    "b": 2,
+    "p": 16
+   },
+   {
+    "f": "18:15",
+    "t": "19:10",
+    "n": "Styrke & Kondisjon",
+    "i": "Marie Eikemo  Larsen",
+    "b": 0,
+    "p": 16
+   }
+  ],
+  "2026-12-09": [
+   {
+    "f": "09:00",
+    "t": "09:55",
+    "n": "Balanse & Eksplosivitet",
+    "i": "Magnus Fjeller",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "10:15",
+    "t": "11:10",
+    "n": "Balanse & Eksplosivitet",
+    "i": "Magnus Fjeller",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "16:00",
+    "t": "16:55",
+    "n": "Balanse & Eksplosivitet",
+    "i": "Magnus Fjeller",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "17:15",
+    "t": "18:10",
+    "n": "Balanse & Eksplosivitet",
+    "i": "Magnus Fjeller",
+    "b": 0,
     "p": 16
    }
   ]
