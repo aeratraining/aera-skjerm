@@ -129,6 +129,15 @@ def main():
         linjer = [" ".join(l.split()) for l in okt_txt.splitlines() if l.strip()]
         if linjer:
             data["okt"] = {"dato": today.isoformat(), "linjer": linjer}
+            # ukeprogram: øktene gjentas ut året, så lagre per ukedag
+            dager_no = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"]
+            ok_fil = OUT.parent / "okter.json"
+            try:
+                okter = json.loads(ok_fil.read_text(encoding="utf-8"))
+            except Exception:
+                okter = {}
+            okter[dager_no[today.weekday()]] = {"dato": today.isoformat(), "linjer": linjer}
+            ok_fil.write_text(json.dumps(okter, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Oppdatert: {n} timer over {len(dager)} dager.")
 

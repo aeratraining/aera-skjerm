@@ -183,7 +183,7 @@ function nowO(){var d=new Date();if(!OSLO)return d;try{var o={};OSLO.formatToPar
  return new Date(+o.year,+o.month-1,+o.day,+o.hour%24,+o.minute,+o.second);}catch(e){return d;}}
 
 var S = {"v": 1, "sek": 12, "vis": {"idag": true, "imorgen": true, "okt": true, "beskjed": true, "pagang": true, "budskap": true, "milepael": true, "gratulerer": true, "start": true}, "timeplan": {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "0": ""}, "okt": {"tittel": "", "fokus": "", "a": "", "b": "", "c": ""}, "beskjeder": "", "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.", "gratulerer": {"tittel": "Gratulerer med *dagen*", "navn": ""}, "milepael": {"na": 120, "mal": 150}, "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*", "start": {"tittel": "Kjenner du noen som burde *begynne*?", "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"}};
-S.wondr={};S.felles={};var VERSJON=21;
+S.wondr={};S.felles={};var VERSJON=22;
 var DAYS = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 var MONTHS = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 var HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Æra Skjerm</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">';
@@ -246,7 +246,7 @@ function sImorgen(){
    (left>0?'<span class="free">'+left+' '+(left===1?'ledig':'ledige')+'</span>':'<span class="free no">FULLT'+(r.kp?' · kø '+esc(r.k||0)+'/'+esc(r.kp):'')+'</span>')+'</div>';}).join('')+
   '</div><p class="mono stamp">Book i Wondr-appen · '+esc(stampTxt())+'</p>';
 }
-function oktWondr(){var w=S.wondr&&S.wondr.okt;if(!w||w.dato!==dkey(nowO())||!w.linjer||!w.linjer.length)return null;
+function oktWondr(){var w=S.wondr&&S.wondr.okt;if(!w||w.dato!==dkey(nowO())||!w.linjer||!w.linjer.length){w=S.okter&&S.okter[DAYS[nowO().getDay()]];}if(!w||!w.linjer||!w.linjer.length)return null;
  var bl=[],cur=null;
  w.linjer.forEach(function(l){var m=/^\d+[.)]\s*(.+)$/.exec(l);
   if(m){if(!cur){cur={name:'',ex:[]};bl.push(cur);}var r=/^(.*?)\s+((?:x\s*)?\d+\s*(?:x|reps?|rep|sek|s|min|m)?\b.*)$/i.exec(m[1]);cur.ex.push(r?[r[1],r[2]]:[m[1],'']);}
@@ -362,10 +362,11 @@ function act(){document.body.classList.add('act');document.body.classList.remove
 
 /* Data fra GitHub: innhold.json (redigerbart) og wondr.json (hentes automatisk) */
 function getJSON(u){return fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
-function load(){return Promise.all([getJSON('data/innhold.json'),getJSON('data/wondr.json'),getJSON('data/fellesskap.json'),getJSON('data/versjon.json')]).then(function(r){
+function load(){return Promise.all([getJSON('data/innhold.json'),getJSON('data/wondr.json'),getJSON('data/fellesskap.json'),getJSON('data/versjon.json'),getJSON('data/okter.json')]).then(function(r){
+ if(r[4])S.okter=r[4];
  if(r[3]&&r[3].v>VERSJON){try{location.reload();}catch(e){}return;}
  if(r[2])S.felles=r[2];
- if(r[0]&&r[0].vis){var w=S.wondr,f=S.felles;S=r[0];S.wondr=w;S.felles=f;}
+ if(r[0]&&r[0].vis){var w=S.wondr,f=S.felles,o=S.okter;S=r[0];S.wondr=w;S.felles=f;S.okter=o;}
  if(r[1]&&r[1].dager)S.wondr=r[1];});}
 var started=false;
 function start(){if(!started){started=true;show();}}

@@ -41,7 +41,7 @@ jobs:
             if [ "$h" -ge 22 ] || [ "$h" -lt 5 ]; then echo "Utenfor åpningstid ($h) – stopper."; break; fi
             git pull -q --rebase origin main || true
             if python scripts/hent_wondr.py; then
-              git add data/wondr.json
+              git add data/wondr.json data/okter.json 2>/dev/null || git add data/wondr.json
               git diff --cached --quiet || (git commit -q -m "Wondr: oppdatert timeplan" && (git push -q || (git pull -q --rebase origin main && git push -q)))
             fi
             now=$(date +%s)
