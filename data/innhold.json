@@ -7,12 +7,13 @@
     "okt": true,
     "beskjed": true,
     "pagang": true,
-    "budskap": true,
+    "budskap": false,
     "milepael": true,
     "gratulerer": true,
     "start": true,
     "checkin": true,
-    "reise": true
+    "reise": true,
+    "bilder": true
   },
   "timeplan": {
     "1": "",
@@ -52,5 +53,13 @@
     "fakta": "Dato | 13.–20. mars 2027\nHotell | Monte Feliz · Playitas\nPris | Fra 18 395 kr\nPåmelding | Innen 13. januar 2027",
     "bilde": "img/treningsreise-nov-2026.jpg",
     "bildetekst": "Gjengen på tur · november 2026"
-  }
+  },
+  "bilder": [
+    {
+      "fil": "img/treningsreise-nov-2026-stor.jpg",
+      "etikett": "Gran Canaria · november 2026",
+      "tekst": "Trening er bedre *sammen*",
+      "fokus": "center 62%"
+    }
+  ]
 }
