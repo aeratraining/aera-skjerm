@@ -30,7 +30,7 @@
     "b": "",
     "c": ""
   },
-  "beskjeder": "Test: skjermen oppdaterte seg *selv* | Denne beskjeden ble sendt kl. 13.18 uten at noen rørte TV-en. Den fjernes etterpå.",
+  "beskjeder": "",
   "pagang": "",
   "gratulerer": {
     "tittel": "Gratulerer med *dagen*",
@@ -38,8 +38,8 @@
   },
   "milepael": {
     "medlemmer": 112,
-    "intro": 42,
-    "dato": "3. desember"
+    "dato": "3. desember",
+    "tekst": "Hver prikk er én som har valgt å bli *sterkere*."
   },
   "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*",
   "start": {
