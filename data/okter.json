@@ -9,5 +9,54 @@
    "1. Barebell Row x8",
    "2. Dead bug x8"
   ]
+ },
+ "mandag": {
+  "dato": "2026-12-07",
+  "linjer": [
+   "E4MOM FOR 3 ROUNDS",
+   "1. Front Squat x8",
+   "2. Pullups fra stang/TRX x8",
+   "E4MOM FOR 3 ROUNDS",
+   "1. DB Deadlift x8",
+   "2. Floor DB Chest press x8"
+  ]
+ },
+ "tirsdag": {
+  "dato": "2026-12-08",
+  "linjer": [
+   "45/15x4 x 6 øvelser",
+   "1. DB Row",
+   "2 Ski Erg",
+   "3. Bird dog",
+   "4 Ground to over head",
+   "5. Step up/Box",
+   "6. Bike Erg"
+  ]
+ },
+ "onsdag": {
+  "dato": "2026-12-09",
+  "linjer": [
+   "EMOM 20 (40/20)",
+   "1. Singel foot TRX squat",
+   "2. PLYO pushups på box",
+   "3. Singel arm db row",
+   "4.TRX dynamic plank",
+   "5. Rest",
+   "AMRAP 8",
+   "1. 5 x ballslam",
+   "2. 5 x jump på skive x 1-5 eller box",
+   "3. 5+5 x Singel DB pushpress"
+  ]
+ },
+ "datert": {
+  "2026-12-04": {
+   "linjer": [
+    "3 min off/ 1 min off",
+    "Zone 1 Bike & Inchworm",
+    "Zone 2 Ski & Farmers Carry",
+    "Zone 3 Bike & sled push & pull",
+    "Zone 4 ski & Broad Jump"
+   ]
+  }
  }
 }

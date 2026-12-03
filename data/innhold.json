@@ -324,5 +324,8 @@
   "ukeprogram_til": "2026-12-23",
   "ukeprogram_unntak": [
     "fredag"
-  ]
+  ],
+  "okt_titler": {
+    "fredag": "Hyrox"
+  }
 }

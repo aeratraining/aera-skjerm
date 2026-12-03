@@ -65,6 +65,7 @@ body.idle,body.idle *{cursor:none}
 .blk li:last-child{border-bottom:0}
 .blk li span{font-family:"Roboto Mono",monospace;font-size:40px;color:var(--mk);white-space:nowrap}
 .blk .mono{color:var(--taupe);margin:4px 0 14px;font-size:26px}
+.blocks.kompakt li{padding:11px 0;font-size:38px}.blocks.kompakt li span{font-size:32px}.okt-h.kompakt{margin-bottom:28px}
 /* Store budskap */
 .big{flex:1;display:flex;flex-direction:column;justify-content:center}
 .big .hl{font-size:200px;max-width:1650px}
@@ -183,7 +184,7 @@ function nowO(){var d=new Date();if(!OSLO)return d;try{var o={};OSLO.formatToPar
  return new Date(+o.year,+o.month-1,+o.day,+o.hour%24,+o.minute,+o.second);}catch(e){return d;}}
 
 var S = {"v": 1, "sek": 12, "vis": {"idag": true, "imorgen": true, "okt": true, "beskjed": true, "pagang": true, "budskap": true, "milepael": true, "gratulerer": true, "start": true}, "timeplan": {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "0": ""}, "okt": {"tittel": "", "fokus": "", "a": "", "b": "", "c": ""}, "beskjeder": "", "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.", "gratulerer": {"tittel": "Gratulerer med *dagen*", "navn": ""}, "milepael": {"na": 120, "mal": 150}, "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*", "start": {"tittel": "Kjenner du noen som burde *begynne*?", "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"}};
-S.wondr={};S.felles={};var VERSJON=23;
+S.wondr={};S.felles={};var VERSJON=25;
 var DAYS = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 var MONTHS = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 var HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Æra Skjerm</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">';
@@ -246,21 +247,25 @@ function sImorgen(){
    (left>0?'<span class="free">'+left+' '+(left===1?'ledig':'ledige')+'</span>':'<span class="free no">FULLT'+(r.kp?' · kø '+esc(r.k||0)+'/'+esc(r.kp):'')+'</span>')+'</div>';}).join('')+
   '</div><p class="mono stamp">Book i Wondr-appen · '+esc(stampTxt())+'</p>';
 }
-function oktWondr(){var w=S.wondr&&S.wondr.okt;if(!w||w.dato!==dkey(nowO())||!w.linjer||!w.linjer.length){var dn=DAYS[nowO().getDay()],til=S.ukeprogram_til||'2026-12-23',unn=(S.ukeprogram_unntak||['fredag']);w=(S.okter&&dkey(nowO())<=til&&unn.indexOf(dn)<0)?S.okter[dn]:null;}if(!w||!w.linjer||!w.linjer.length)return null;
+function oktWondr(){var w=S.wondr&&S.wondr.okt;if(!w||w.dato!==dkey(nowO())||!w.linjer||!w.linjer.length){var dt=S.okter&&S.okter.datert&&S.okter.datert[dkey(nowO())];if(dt&&dt.linjer&&dt.linjer.length){w=dt;}else{var dn=DAYS[nowO().getDay()],til=S.ukeprogram_til||'2026-12-23',unn=(S.ukeprogram_unntak||['fredag']);w=(S.okter&&dkey(nowO())<=til&&unn.indexOf(dn)<0)?S.okter[dn]:null;}}if(!w||!w.linjer||!w.linjer.length)return null;
  var bl=[],cur=null;
- w.linjer.forEach(function(l){var m=/^\d+[.)]\s*(.+)$/.exec(l);
+ w.linjer.forEach(function(l){var m=/^\d{1,2}(?:[.)]\s*|\s+)(\S.*)$/.exec(l);
   if(m){if(!cur){cur={name:'',ex:[]};bl.push(cur);}var r=/^(.*?)\s+((?:x\s*)?\d+\s*(?:x|reps?|rep|sek|s|min|m)?\b.*)$/i.exec(m[1]);cur.ex.push(r?[r[1],r[2]]:[m[1],'']);}
   else{cur={name:l,ex:[]};bl.push(cur);}});
- bl=bl.filter(function(b){return b.ex.length||b.name;}).slice(0,3);
+ bl=bl.filter(function(b){return b.ex.length||b.name;});
+ if(bl.length>3||bl.some(function(b){return !b.ex.length;})){bl=[{name:w.linjer[0],ex:w.linjer.slice(1).map(function(l){var z=/^(Zone\s*\d+)\s+(.*)$/i.exec(l);return z?[z[2],z[1].toUpperCase()]:[l,''];})}];}
+ bl=bl.slice(0,3);
  bl.forEach(function(b,i){b.k='ABC'.charAt(i);});
  var td=S.wondr.dager&&S.wondr.dager[dkey(nowO())];
- return {tittel:td&&td[0]?td[0].n:'Dagens økt',fokus:'',bl:bl};}
+ var ov=S.okt_titler&&S.okt_titler[DAYS[nowO().getDay()]];
+ return {tittel:ov||(td&&td[0]?td[0].n:'Dagens økt'),fokus:'',bl:bl};}
 function sOkt(){
  var o=S.okt, bl=['a','b','c'].map(function(k){var ls=lines(o[k]);if(!ls.length)return null;
   var name=ls[0].indexOf('|')<0?ls.shift():'';return {k:k.toUpperCase(),name:name,ex:ls.map(parts)};}).filter(Boolean);
  if(!bl.length&&!o.tittel){var w=oktWondr();if(!w)return null;o={tittel:w.tittel,fokus:w.fokus};bl=w.bl;}
- return '<p class="mono eye">Dagens økt</p>'+(o.tittel?'<h1 class="hl okt-h">'+accent(o.tittel)+'</h1>':'')+(o.fokus?'<p class="okt-f">'+esc(o.fokus)+'</p>':'')+
-  '<div class="blocks" style="grid-template-columns:repeat('+Math.max(1,bl.length)+',minmax(0,1fr))">'+bl.map(function(b){
+ var mx=0;bl.forEach(function(b){mx=Math.max(mx,b.ex.length);});var kmp=mx>4?' kompakt':'';
+ return '<p class="mono eye">Dagens økt</p>'+(o.tittel?'<h1 class="hl okt-h'+kmp+'"'+(o.tittel.length>18?' style="font-size:104px"':'')+'>'+accent(o.tittel)+'</h1>':'')+(o.fokus?'<p class="okt-f">'+esc(o.fokus)+'</p>':'')+
+  '<div class="blocks'+kmp+'" style="grid-template-columns:repeat('+Math.max(1,bl.length)+',minmax(0,1fr))">'+bl.map(function(b){
    return '<div class="blk"><div class="badge">'+b.k+'</div><div style="flex:1">'+(b.name?'<p class="mono">'+esc(b.name)+'</p>':'')+'<ul>'+b.ex.map(function(e){return '<li>'+esc(e[0])+(e[1]?'<span>'+esc(e[1])+'</span>':'')+'</li>';}).join('')+'</ul></div></div>';}).join('')+'</div>';
 }
 function sBeskjed(l){var p=parts(l);
