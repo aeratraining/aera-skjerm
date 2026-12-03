@@ -291,5 +291,10 @@
     "dato": "2027-01-15",
     "tid": "19.00",
     "fakta": "Hvor | Stensarmen 16 B\nPris | *Gratis* for alle medlemmer\nMat | Vi sørger for mat og hyggelig samvær\nPåmelding | I Wondr innen 8. januar"
+  },
+  "varighet": {
+    "uke": 30,
+    "idag": 20,
+    "imorgen": 16
   }
 }
