@@ -89,7 +89,7 @@ def main():
         d = parse_day(r["day"], today)
         if not d or d < today:
             continue
-        item = {"f": hhmm(r["f"]), "t": hhmm(r["t"]), "n": r["n"], "i": r["i"]}
+        item = {"f": hhmm(r["f"]), "t": hhmm(r["t"]), "n": " ".join((r["n"] or "").split()), "i": " ".join((r["i"] or "").split())}
         if r["b"] is not None:
             item["b"], item["p"] = r["b"], r["p"]
         if r["kp"]:
