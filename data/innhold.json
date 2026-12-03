@@ -11,7 +11,8 @@
     "milepael": true,
     "gratulerer": true,
     "start": true,
-    "checkin": true
+    "checkin": true,
+    "reise": true
   },
   "timeplan": {
     "1": "",
@@ -30,7 +31,7 @@
     "c": ""
   },
   "beskjeder": "",
-  "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.",
+  "pagang": "",
   "gratulerer": {
     "tittel": "Gratulerer med *dagen*",
     "navn": ""
@@ -43,5 +44,12 @@
   "start": {
     "tittel": "Kjenner du noen som burde *begynne*?",
     "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"
+  },
+  "reise": {
+    "etikett": "Treningsreise · Gran Canaria",
+    "tittel": "Bli med i *mars*",
+    "fakta": "Dato | 13.–20. mars 2027\nHotell | Monte Feliz · Playitas\nPris | Fra 18 395 kr\nPåmelding | Innen 13. januar 2027",
+    "bilde": "img/treningsreise-nov-2026.jpg",
+    "bildetekst": "Gjengen på tur · november 2026"
   }
 }
