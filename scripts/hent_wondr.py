@@ -95,8 +95,10 @@ def main():
             okt_txt = pg.evaluate(OKT_JS)
         except Exception as e:
             print("Fant ikke dagens økt:", e)
-        more = pg.get_by_role("button", name="Hente flere")
-        if more.count():
+        for _ in range(4):  # hent minst en uke fram i tid
+            more = pg.get_by_role("button", name="Hente flere")
+            if not more.count():
+                break
             more.first.click()
             pg.wait_for_timeout(2500)
         rows = pg.evaluate(JS)

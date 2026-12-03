@@ -104,6 +104,22 @@ body.idle,body.idle *{cursor:none}
 .foto .tri{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--night)}
 .foto .tri div{position:relative;overflow:hidden}
 .foto .tri img{object-position:center 30%}
+/* Ukas timeplan */
+.uke{flex:1;display:grid;gap:28px;min-height:0;margin-top:10px}
+.ukd{display:flex;flex-direction:column;min-width:0;border-top:3px solid var(--hair);padding-top:20px}
+.ukd.idag{border-top-color:var(--mk)}
+.ukd h3{font-family:Oswald,sans-serif;font-weight:600;font-size:46px;line-height:1;text-transform:uppercase;margin:0}
+.ukd.idag h3{color:var(--mk)}
+.ukd .mono{color:var(--taupe);font-size:18px;margin:8px 0 14px}
+.uki{padding:16px 0;border-bottom:1px solid var(--hair)}
+.uki .tt{font-family:Oswald,sans-serif;font-weight:600;font-size:38px;line-height:1;white-space:nowrap}
+.uki .nn{font-size:25px;font-weight:500;margin-top:6px;line-height:1.15}
+.uki .ii{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px}
+.uki .ii .mono{margin:0;font-size:16px}
+.uki .bk{font-family:Oswald,sans-serif;font-weight:600;font-size:26px;white-space:nowrap}
+.uki .bk.full{color:var(--mk);font-size:22px}
+.uki.past{opacity:.35}
+.uke .ingen{color:var(--mid);font-size:22px;margin-top:10px}
 /* Treningsreise */
 .reise{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 700px;gap:80px;min-height:0}
 .reise .ph{position:relative;overflow:hidden;background:#000}
@@ -143,7 +159,7 @@ function nowO(){var d=new Date();if(!OSLO)return d;try{var o={};OSLO.formatToPar
  return new Date(+o.year,+o.month-1,+o.day,+o.hour%24,+o.minute,+o.second);}catch(e){return d;}}
 
 var S = {"v": 1, "sek": 12, "vis": {"idag": true, "imorgen": true, "okt": true, "beskjed": true, "pagang": true, "budskap": true, "milepael": true, "gratulerer": true, "start": true}, "timeplan": {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "0": ""}, "okt": {"tittel": "", "fokus": "", "a": "", "b": "", "c": ""}, "beskjeder": "", "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.", "gratulerer": {"tittel": "Gratulerer med *dagen*", "navn": ""}, "milepael": {"na": 120, "mal": 150}, "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*", "start": {"tittel": "Kjenner du noen som burde *begynne*?", "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"}};
-S.wondr={};S.felles={};var VERSJON=16;
+S.wondr={};S.felles={};var VERSJON=17;
 var DAYS = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 var MONTHS = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 var HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Æra Skjerm</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">';
@@ -272,8 +288,17 @@ function sFoto(peek){var b=(S.bilder||[]).filter(function(x){return x&&(x.fil||(
  if(!x)return null;
  var pic=x.filer?'<div class="tri">'+x.filer.slice(0,3).map(function(f){return '<div><img src="'+esc(f)+'" alt=""></div>';}).join('')+'</div>':'<img src="'+esc(x.fil)+'" alt="" style="object-position:'+esc(x.fokus||'center')+'">';
  return '<div class="foto">'+pic+'<div class="ft">'+(x.etikett?'<p class="mono eye">'+esc(x.etikett)+'</p>':'')+(x.tekst?'<h1 class="hl">'+accent(x.tekst)+'</h1>':'')+'</div></div>';}
+function sUke(){var w=S.wondr&&S.wondr.dager;if(!w)return null;var t=nowO(),now=t.getHours()*60+t.getMinutes(),cols=[];
+ for(var i=0;i<7;i++){var x=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),k=dkey(x);if(w[k]&&w[k].length)cols.push({d:x,k:k,r:w[k],i:i});}
+ if(cols.length<2)return null;cols=cols.slice(0,6);
+ var mx=0;cols.forEach(function(c){mx=Math.max(mx,c.r.length);});var sm=mx>3;
+ return '<p class="mono eye">Ukas timeplan · neste 7 dager · book i Wondr</p><div class="uke" style="grid-template-columns:repeat('+cols.length+',minmax(0,1fr))">'+cols.map(function(c){
+  return '<div class="ukd'+(c.i===0?' idag':'')+'"><h3>'+(c.i===0?'I dag':esc(DAYS[c.d.getDay()]))+'</h3><p class="mono">'+(c.i===0?esc(DAYS[c.d.getDay()])+' ':'')+c.d.getDate()+'. '+esc(MONTHS[c.d.getMonth()])+'</p>'+
+   c.r.map(function(r){var past=c.i===0&&mins(r.t)!=null&&now>=mins(r.t),full=r.p!=null&&r.b>=r.p;
+    return '<div class="uki'+(past?' past':'')+'"'+(sm?' style="padding:10px 0"':'')+'><div class="tt"'+(sm?' style="font-size:32px"':'')+'>'+esc(r.f)+'</div><div class="nn">'+esc(r.n)+'</div><div class="ii"><p class="mono">'+esc((r.i||'').split(' ')[0])+'</p>'+
+     (r.p!=null?'<span class="bk'+(full?' full':'')+'">'+(full?'FULLT':esc(r.b)+'/'+esc(r.p))+'</span>':'')+'</div></div>';}).join('')+'</div>';}).join('')+'</div>';}
 function playlist(){var v=S.vis,L=[];
- if(v.idag)L.push(sIdag); if(v.imorgen)L.push(sImorgen); if(v.okt)L.push(sOkt); if(v.bilder!==false)L.push(sFoto);
+ if(v.idag)L.push(sIdag); if(v.uke!==false)L.push(sUke); if(v.imorgen)L.push(sImorgen); if(v.okt)L.push(sOkt); if(v.bilder!==false)L.push(sFoto);
  if(v.beskjed)lines(S.beskjeder).forEach(function(l){L.push(function(){return sBeskjed(l);});});
  if(v.reise!==false)L.push(sReise); if(v.pagang)L.push(sPagang); if(v.budskap)L.push(sBudskap); if(v.bilder!==false)L.push(sFoto); if(v.milepael)L.push(sMilepael);
  if(v.gratulerer)L.push(sGrat); if(v.bilder!==false)L.push(sFoto); if(v.checkin!==false)L.push(sCheckin); if(v.start)L.push(sStart); if(v.bilder!==false)L.push(sFoto);
