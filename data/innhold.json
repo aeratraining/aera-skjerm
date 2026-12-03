@@ -57,54 +57,138 @@
   "bilder": [
     {
       "filer": [
+        "img/foto/2110.jpg",
+        "img/foto/2136.jpg",
+        "img/foto/2150.jpg"
+      ]
+    },
+    {
+      "filer": [
+        "img/foto/2305.jpg",
+        "img/foto/2330.jpg",
+        "img/foto/2352.jpg"
+      ]
+    },
+    {
+      "filer": [
+        "img/foto/2145.jpg",
+        "img/foto/2275.jpg",
+        "img/foto/2288.jpg"
+      ]
+    },
+    {
+      "fil": "img/foto/2078.jpg",
+      "fokus": "center 40%"
+    },
+    {
+      "filer": [
+        "img/foto/2163.jpg",
+        "img/foto/2376.jpg",
+        "img/foto/2389.jpg"
+      ]
+    },
+    {
+      "filer": [
+        "img/foto/2214.jpg",
+        "img/foto/2181.jpg",
+        "img/foto/2179.jpg"
+      ]
+    },
+    {
+      "filer": [
+        "img/foto/2173.jpg",
+        "img/foto/2176.jpg",
+        "img/foto/2226.jpg"
+      ]
+    },
+    {
+      "fil": "img/foto/2253.jpg",
+      "fokus": "center 45%"
+    },
+    {
+      "filer": [
+        "img/foto/2422.jpg",
+        "img/foto/2397.jpg",
+        "img/foto/2381.jpg"
+      ]
+    },
+    {
+      "filer": [
+        "img/foto/2243.jpg",
+        "img/foto/2246.jpg",
+        "img/foto/2250.jpg"
+      ]
+    },
+    {
+      "filer": [
+        "img/foto/2091.jpg",
+        "img/foto/2101.jpg",
+        "img/foto/2121.jpg"
+      ]
+    },
+    {
+      "fil": "img/foto/2084.jpg",
+      "fokus": "center 40%"
+    },
+    {
+      "filer": [
+        "img/foto/2045.jpg",
+        "img/foto/2047.jpg",
+        "img/foto/2427.jpg"
+      ]
+    },
+    {
+      "filer": [
+        "img/foto/2117.jpg",
+        "img/foto/2064.jpg",
+        "img/foto/2258.jpg"
+      ]
+    },
+    {
+      "filer": [
+        "img/foto/2228.jpg",
+        "img/foto/2240.jpg",
+        "img/foto/2168.jpg"
+      ]
+    },
+    {
+      "fil": "img/foto/2037.jpg",
+      "fokus": "center 35%"
+    },
+    {
+      "filer": [
         "img/foto/1968.jpg",
         "img/foto/1981.jpg",
         "img/foto/2003.jpg"
-      ],
-      "etikett": "Medlemmer",
-      "tekst": "Her trener vi med *glede*"
+      ]
     },
     {
       "filer": [
         "img/foto/2006.jpg",
         "img/foto/2008.jpg",
         "img/foto/2011.jpg"
-      ],
-      "etikett": "Styrke",
-      "tekst": "Sterk i *alle* aldre"
+      ]
     },
     {
       "filer": [
         "img/foto/1987.jpg",
         "img/foto/1992.jpg",
         "img/foto/2001.jpg"
-      ],
-      "etikett": "Æra Kick-off",
-      "tekst": "Hver økt er *planlagt*"
+      ]
     },
     {
       "filer": [
         "img/foto/2015.jpg",
         "img/foto/2024.jpg",
         "img/foto/2030.jpg"
-      ],
-      "etikett": "Coaching",
-      "tekst": "Teknikk *før* tempo"
-    },
-    {
-      "fil": "img/foto/2037.jpg",
-      "fokus": "center 35%",
-      "etikett": "Trenerne",
-      "tekst": "Trenere som *ser* deg"
+      ]
     },
     {
       "filer": [
         "img/foto/2022.jpg",
         "img/foto/2035.jpg",
         "img/foto/1979.jpg"
-      ],
-      "etikett": "Fellesskap",
-      "tekst": "Alle starter *likt*"
+      ]
     }
   ]
 }
