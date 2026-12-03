@@ -320,5 +320,9 @@
     ],
     "steg": "*Gratis* prøvetime | En vanlig gruppetime sammen med gjengen\nIntrokurs | 12 timer · 3 750 kr · ingen binding\nVelg medlemskap | Basic, Pro eller Unlimited",
     "fakta": "Timene fylles på fra startdato hver måned\nEkstra time 150 kr i appen\nFrys hele måneder ved behov\nBook og lås opp døra i Wondr"
-  }
+  },
+  "ukeprogram_til": "2026-12-23",
+  "ukeprogram_unntak": [
+    "fredag"
+  ]
 }
