@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-04T12:40",
+ "oppdatert": "2026-12-04T12:50",
  "dager": {
   "2026-12-04": [
    {
@@ -23,10 +23,8 @@
     "t": "16:55",
     "n": "Styrke & Kondisjon",
     "i": "Silje Skjellaug",
-    "b": 16,
-    "p": 16,
-    "k": 0,
-    "kp": 7
+    "b": 15,
+    "p": 16
    }
   ],
   "2026-12-07": [
@@ -97,7 +95,7 @@
     "t": "09:55",
     "n": "Balanse & Eksplosivitet",
     "i": "Magnus Fjeller",
-    "b": 6,
+    "b": 7,
     "p": 16
    },
    {
