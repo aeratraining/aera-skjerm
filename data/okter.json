@@ -58,5 +58,15 @@
     "Zone 4 ski & Broad Jump"
    ]
   }
+ },
+ "fredag": {
+  "dato": "2026-12-04",
+  "linjer": [
+   "3 min off/ 1 min off",
+   "Zone 1 Bike & Inchworm",
+   "Zone 2 Ski & Farmers Carry",
+   "Zone 3 Bike & sled push & pull",
+   "Zone 4 ski & Broad Jump"
+  ]
  }
 }

@@ -1,32 +1,6 @@
 {
- "oppdatert": "2026-12-03T21:52",
+ "oppdatert": "2026-12-04T06:28",
  "dager": {
-  "2026-12-03": [
-   {
-    "f": "09:00",
-    "t": "09:55",
-    "n": "Styrke",
-    "i": "Magnus Fjeller",
-    "b": 14,
-    "p": 16
-   },
-   {
-    "f": "17:00",
-    "t": "17:55",
-    "n": "Styrke",
-    "i": "Johnny Eriksen",
-    "b": 3,
-    "p": 16
-   },
-   {
-    "f": "18:15",
-    "t": "19:10",
-    "n": "Styrke",
-    "i": "Johnny Eriksen",
-    "b": 5,
-    "p": 16
-   }
-  ],
   "2026-12-04": [
    {
     "f": "09:00",
@@ -63,7 +37,7 @@
     "i": "Johnny Eriksen",
     "b": 16,
     "p": 16,
-    "k": 2,
+    "k": 3,
     "kp": 7
    },
    {
@@ -71,7 +45,7 @@
     "t": "11:10",
     "n": "Styrke",
     "i": "Johnny Eriksen",
-    "b": 9,
+    "b": 10,
     "p": 16
    },
    {
@@ -97,7 +71,7 @@
     "t": "09:55",
     "n": "Styrke & Kondisjon",
     "i": "Magnus Fjeller",
-    "b": 5,
+    "b": 6,
     "p": 16
    },
    {
@@ -123,7 +97,7 @@
     "t": "09:55",
     "n": "Balanse & Eksplosivitet",
     "i": "Magnus Fjeller",
-    "b": 0,
+    "b": 1,
     "p": 16
    },
    {
@@ -198,7 +172,7 @@
     "f": "16:00",
     "t": "16:55",
     "n": "Styrke & Kondisjon",
-    "i": "",
+    "i": "Johnny Eriksen",
     "b": 0,
     "p": 16
    }
@@ -322,17 +296,42 @@
     "b": 0,
     "p": 16
    }
+  ],
+  "2026-12-18": [
+   {
+    "f": "09:00",
+    "t": "09:55",
+    "n": "Styrke & Kondisjon",
+    "i": "Magnus Fjeller",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "10:15",
+    "t": "11:10",
+    "n": "Styrke & Kondisjon",
+    "i": "Magnus Fjeller",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "16:00",
+    "t": "16:55",
+    "n": "Styrke & Kondisjon",
+    "i": "",
+    "b": 0,
+    "p": 16
+   }
   ]
  },
  "okt": {
-  "dato": "2026-12-03",
+  "dato": "2026-12-04",
   "linjer": [
-   "E4MOM FOR 3 ROUNDS",
-   "1. Sumo DL x8",
-   "2. TRX Pushups x8",
-   "E4MOM FOR 3 ROUNDS",
-   "1. Barebell Row x8",
-   "2. Dead bug x8"
+   "3 min off/ 1 min off",
+   "Zone 1 Bike & Inchworm",
+   "Zone 2 Ski & Farmers Carry",
+   "Zone 3 Bike & sled push & pull",
+   "Zone 4 ski & Broad Jump"
   ]
  }
 }
