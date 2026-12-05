@@ -1,32 +1,6 @@
 {
- "oppdatert": "2026-12-04T21:58",
+ "oppdatert": "2026-12-05T06:04",
  "dager": {
-  "2026-12-04": [
-   {
-    "f": "09:00",
-    "t": "09:55",
-    "n": "Styrke & Kondisjon",
-    "i": "Silje Skjellaug",
-    "b": 14,
-    "p": 16
-   },
-   {
-    "f": "10:15",
-    "t": "11:10",
-    "n": "Styrke & Kondisjon",
-    "i": "Silje Skjellaug",
-    "b": 10,
-    "p": 16
-   },
-   {
-    "f": "16:00",
-    "t": "16:55",
-    "n": "Styrke & Kondisjon",
-    "i": "Silje Skjellaug",
-    "b": 14,
-    "p": 16
-   }
-  ],
   "2026-12-07": [
    {
     "f": "09:00",
@@ -322,16 +296,6 @@
     "b": 0,
     "p": 16
    }
-  ]
- },
- "okt": {
-  "dato": "2026-12-04",
-  "linjer": [
-   "3 min off/ 1 min off",
-   "Zone 1 Bike & Inchworm",
-   "Zone 2 Ski & Farmers Carry",
-   "Zone 3 Bike & sled push & pull",
-   "Zone 4 ski & Broad Jump"
   ]
  }
 }
