@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-06T10:35",
+ "oppdatert": "2026-12-06T10:45",
  "dager": {
   "2026-12-07": [
    {
@@ -33,7 +33,7 @@
     "t": "16:55",
     "n": "Styrke",
     "i": "Silje Skjellaug",
-    "b": 10,
+    "b": 11,
     "p": 16
    },
    {
@@ -43,7 +43,7 @@
     "i": "Silje Skjellaug",
     "b": 16,
     "p": 16,
-    "k": 1,
+    "k": 2,
     "kp": 5
    }
   ],
@@ -155,7 +155,7 @@
     "t": "16:55",
     "n": "Styrke & Kondisjon",
     "i": "Johnny Eriksen",
-    "b": 0,
+    "b": 2,
     "p": 16
    }
   ],
