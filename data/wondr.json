@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-06T21:51",
+ "oppdatert": "2026-12-07T06:21",
  "dager": {
   "2026-12-07": [
    {
@@ -25,7 +25,7 @@
     "t": "11:10",
     "n": "Styrke",
     "i": "Johnny Eriksen",
-    "b": 14,
+    "b": 13,
     "p": 16
    },
    {
@@ -69,7 +69,7 @@
     "t": "19:10",
     "n": "Styrke & Kondisjon",
     "i": "Marie Eikemo Larsen",
-    "b": 5,
+    "b": 4,
     "p": 16
    }
   ],
@@ -95,7 +95,7 @@
     "t": "16:55",
     "n": "Balanse & Eksplosivitet",
     "i": "Magnus Fjeller",
-    "b": 9,
+    "b": 10,
     "p": 16
    },
    {
@@ -147,7 +147,7 @@
     "t": "11:10",
     "n": "Styrke & Kondisjon",
     "i": "Magnus Fjeller",
-    "b": 3,
+    "b": 4,
     "p": 16
    },
    {
@@ -155,7 +155,7 @@
     "t": "16:55",
     "n": "Styrke & Kondisjon",
     "i": "Johnny Eriksen",
-    "b": 4,
+    "b": 5,
     "p": 16
    }
   ],
@@ -304,6 +304,51 @@
     "b": 0,
     "p": 16
    }
+  ],
+  "2026-12-21": [
+   {
+    "f": "09:00",
+    "t": "09:55",
+    "n": "Styrke",
+    "i": "Magnus Fjeller",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "10:15",
+    "t": "11:10",
+    "n": "Styrke",
+    "i": "Magnus Fjeller",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "16:00",
+    "t": "16:55",
+    "n": "Styrke",
+    "i": "Magnus Fjeller",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "17:15",
+    "t": "18:10",
+    "n": "Styrke",
+    "i": "Magnus Fjeller",
+    "b": 0,
+    "p": 16
+   }
+  ]
+ },
+ "okt": {
+  "dato": "2026-12-07",
+  "linjer": [
+   "E4MOM FOR 3 ROUNDS",
+   "1. Front Squat x8",
+   "2. Pullups fra stang/TRX x8",
+   "E4MOM FOR 3 ROUNDS",
+   "1. DB Deadlift x8",
+   "2. Floor DB Chest press x8"
   ]
  }
 }
