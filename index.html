@@ -191,7 +191,7 @@ function nowO(){var d=new Date();if(!OSLO)return d;try{var o={};OSLO.formatToPar
  return new Date(+o.year,+o.month-1,+o.day,+o.hour%24,+o.minute,+o.second);}catch(e){return d;}}
 
 var S = {"v": 1, "sek": 12, "vis": {"idag": true, "imorgen": true, "okt": true, "beskjed": true, "pagang": true, "budskap": true, "milepael": true, "gratulerer": true, "start": true}, "timeplan": {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "0": ""}, "okt": {"tittel": "", "fokus": "", "a": "", "b": "", "c": ""}, "beskjeder": "", "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.", "gratulerer": {"tittel": "Gratulerer med *dagen*", "navn": ""}, "milepael": {"na": 120, "mal": 150}, "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*", "start": {"tittel": "Kjenner du noen som burde *begynne*?", "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"}};
-S.wondr={};S.felles={};var VERSJON=26;
+S.wondr={};S.felles={};var VERSJON=27;
 var DAYS = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 var MONTHS = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 var HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Æra Skjerm</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">';
@@ -210,8 +210,9 @@ document.body.insertAdjacentHTML('afterbegin',
  '<button id="editbtn" type="button">FULLSKJERM</button>');
 var stage=document.getElementById('stage'), box=document.getElementById('slides'), prog=document.getElementById('prog');
 
-function fit(){var s=Math.min(window.innerWidth/1920,window.innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
-window.addEventListener('resize',fit);fit();
+var SKALA=1;try{var qm=location.search.match(/[?&]skala=([\d.]+)/);if(qm)SKALA=Math.min(1.2,Math.max(0.5,+qm[1]))||1;}catch(e){}
+function fit(){var vv=window.visualViewport,de=document.documentElement;var w=vv?vv.width:Math.min(window.innerWidth,de.clientWidth||window.innerWidth),h=vv?vv.height:Math.min(window.innerHeight,de.clientHeight||window.innerHeight);var x=vv?vv.pageLeft:0,y=vv?vv.pageTop:0;var s=Math.min(w/1920,h/1080)*SKALA;stage.style.left=(x+w/2)+'px';stage.style.top=(y+h/2)+'px';stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+window.addEventListener('resize',fit);if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);}setInterval(fit,3000);fit();
 
 function tick(){var d=nowO();
  document.getElementById('time').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
