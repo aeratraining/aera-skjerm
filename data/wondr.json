@@ -1,32 +1,6 @@
 {
- "oppdatert": "2026-12-10T21:56",
+ "oppdatert": "2026-12-11T06:40",
  "dager": {
-  "2026-12-10": [
-   {
-    "f": "09:00",
-    "t": "09:55",
-    "n": "Styrke",
-    "i": "Magnus Fjeller",
-    "b": 11,
-    "p": 16
-   },
-   {
-    "f": "17:00",
-    "t": "17:55",
-    "n": "Styrke",
-    "i": "Johnny Eriksen",
-    "b": 8,
-    "p": 16
-   },
-   {
-    "f": "18:15",
-    "t": "19:10",
-    "n": "Styrke",
-    "i": "Johnny Eriksen",
-    "b": 8,
-    "p": 16
-   }
-  ],
   "2026-12-11": [
    {
     "f": "09:00",
@@ -35,7 +9,7 @@
     "i": "Magnus Fjeller",
     "b": 16,
     "p": 16,
-    "k": 3,
+    "k": 1,
     "kp": 7
    },
    {
@@ -53,7 +27,7 @@
     "i": "Johnny Eriksen",
     "b": 16,
     "p": 16,
-    "k": 1,
+    "k": 0,
     "kp": 7
    }
   ],
@@ -63,7 +37,7 @@
     "t": "08:40",
     "n": "Styrke",
     "i": "Magnus Fjeller",
-    "b": 1,
+    "b": 2,
     "p": 14
    },
    {
@@ -73,7 +47,7 @@
     "i": "Magnus Fjeller",
     "b": 16,
     "p": 16,
-    "k": 5,
+    "k": 4,
     "kp": 7
    },
    {
@@ -97,7 +71,7 @@
     "t": "18:10",
     "n": "Styrke",
     "i": "Silje Skjellaug",
-    "b": 10,
+    "b": 11,
     "p": 16
    }
   ],
@@ -133,7 +107,7 @@
     "t": "09:55",
     "n": "Balanse & Eksplosivitet",
     "i": "Magnus Fjeller",
-    "b": 1,
+    "b": 2,
     "p": 16
    },
    {
@@ -300,17 +274,6 @@
     "b": 0,
     "p": 20
    }
-  ]
- },
- "okt": {
-  "dato": "2026-12-10",
-  "linjer": [
-   "E4MOM FOR 3 ROUNDS",
-   "1. Sumo DL x8",
-   "2. TRX Pushups x8",
-   "E4MOM FOR 3 ROUNDS",
-   "1. Barebell Row x8",
-   "2. Dead bug x8Å"
   ]
  }
 }
