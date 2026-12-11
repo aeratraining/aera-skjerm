@@ -60,13 +60,14 @@
   }
  },
  "fredag": {
-  "dato": "2026-12-04",
+  "dato": "2026-12-11",
   "linjer": [
-   "3 min off/ 1 min off",
-   "Zone 1 Bike & Inchworm",
-   "Zone 2 Ski & Farmers Carry",
-   "Zone 3 Bike & sled push & pull",
-   "Zone 4 ski & Broad Jump"
+   "HYROX",
+   "3 min on/1 min off",
+   "ZONE1 BIKE & LUNGES",
+   "ZONE2 SKI & TRX ROW",
+   "ZONE3 SLED PUSH YGIG",
+   "ZONE4 RUN & JUMP"
   ]
  }
 }
