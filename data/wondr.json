@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-11T17:30",
+ "oppdatert": "2026-12-11T17:40",
  "dager": {
   "2026-12-11": [
    {
@@ -53,7 +53,7 @@
     "t": "11:10",
     "n": "Styrke",
     "i": "Magnus Fjeller",
-    "b": 11,
+    "b": 10,
     "p": 16
    },
    {
@@ -113,7 +113,7 @@
     "t": "11:10",
     "n": "Balanse & Eksplosivitet",
     "i": "Magnus Fjeller",
-    "b": 1,
+    "b": 2,
     "p": 16
    },
    {
