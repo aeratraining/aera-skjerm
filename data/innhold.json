@@ -1,336 +1,345 @@
 {
-  "v": 1,
-  "sek": 12,
-  "vis": {
-    "idag": true,
-    "imorgen": true,
-    "okt": true,
-    "beskjed": true,
-    "pagang": true,
-    "budskap": false,
-    "milepael": true,
-    "gratulerer": true,
-    "start": true,
-    "checkin": true,
-    "reise": true,
-    "bilder": true
+ "v": 1,
+ "sek": 12,
+ "vis": {
+  "idag": true,
+  "imorgen": true,
+  "okt": true,
+  "beskjed": true,
+  "pagang": true,
+  "budskap": false,
+  "milepael": true,
+  "gratulerer": true,
+  "start": true,
+  "checkin": true,
+  "reise": true,
+  "bilder": true
+ },
+ "timeplan": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": "",
+  "5": "",
+  "6": "",
+  "0": ""
+ },
+ "okt": {
+  "tittel": "",
+  "fokus": "",
+  "a": "",
+  "b": "",
+  "c": ""
+ },
+ "beskjeder": "",
+ "pagang": "",
+ "gratulerer": {
+  "tittel": "Gratulerer med *dagen*",
+  "navn": ""
+ },
+ "milepael": {
+  "medlemmer": 112,
+  "dato": "3. desember",
+  "tekst": "Hver prikk er én som har valgt å bli *sterkere*."
+ },
+ "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*",
+ "start": {
+  "tittel": "Kjenner du noen som burde *begynne*?",
+  "fakta": "Første time | *Gratis* for alle\nIntrokurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"
+ },
+ "reise": {
+  "etikett": "Treningsreise · Gran Canaria",
+  "tittel": "Bli med i *mars*",
+  "fakta": "Dato | 13.–20. mars 2027\nHotell | Monte Feliz · Playitas\nPris | Fra 18 395 kr\nPåmelding | Innen 13. januar 2027",
+  "bilde": "img/treningsreise-nov-2026.jpg",
+  "bildetekst": "Gjengen på tur · november 2026"
+ },
+ "bilder": [
+  {
+   "filer": [
+    "img/foto/2110.jpg",
+    "img/foto/2136.jpg",
+    "img/foto/2150.jpg"
+   ]
   },
-  "timeplan": {
-    "1": "",
-    "2": "",
-    "3": "",
-    "4": "",
-    "5": "",
-    "6": "",
-    "0": ""
+  {
+   "filer": [
+    "img/foto/2305.jpg",
+    "img/foto/2330.jpg",
+    "img/foto/2352.jpg"
+   ]
   },
-  "okt": {
-    "tittel": "",
-    "fokus": "",
-    "a": "",
-    "b": "",
-    "c": ""
+  {
+   "filer": [
+    "img/foto/2145.jpg",
+    "img/foto/2275.jpg",
+    "img/foto/2288.jpg"
+   ]
   },
-  "beskjeder": "",
-  "pagang": "",
-  "gratulerer": {
-    "tittel": "Gratulerer med *dagen*",
-    "navn": ""
+  {
+   "fil": "img/foto/2078.jpg",
+   "fokus": "center 40%"
   },
-  "milepael": {
-    "medlemmer": 112,
-    "dato": "3. desember",
-    "tekst": "Hver prikk er én som har valgt å bli *sterkere*."
+  {
+   "filer": [
+    "img/foto/2163.jpg",
+    "img/foto/2376.jpg",
+    "img/foto/2389.jpg"
+   ]
   },
-  "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*",
-  "start": {
-    "tittel": "Kjenner du noen som burde *begynne*?",
-    "fakta": "Første time | *Gratis* for alle\nIntrokurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"
+  {
+   "filer": [
+    "img/foto/2214.jpg",
+    "img/foto/2185.jpg",
+    "img/foto/2179.jpg"
+   ]
   },
-  "reise": {
-    "etikett": "Treningsreise · Gran Canaria",
-    "tittel": "Bli med i *mars*",
-    "fakta": "Dato | 13.–20. mars 2027\nHotell | Monte Feliz · Playitas\nPris | Fra 18 395 kr\nPåmelding | Innen 13. januar 2027",
-    "bilde": "img/treningsreise-nov-2026.jpg",
-    "bildetekst": "Gjengen på tur · november 2026"
+  {
+   "filer": [
+    "img/foto/2173.jpg",
+    "img/foto/2176.jpg",
+    "img/foto/2226.jpg"
+   ]
   },
-  "bilder": [
-    {
-      "filer": [
-        "img/foto/2110.jpg",
-        "img/foto/2136.jpg",
-        "img/foto/2150.jpg"
-      ]
-    },
-    {
-      "filer": [
-        "img/foto/2305.jpg",
-        "img/foto/2330.jpg",
-        "img/foto/2352.jpg"
-      ]
-    },
-    {
-      "filer": [
-        "img/foto/2145.jpg",
-        "img/foto/2275.jpg",
-        "img/foto/2288.jpg"
-      ]
-    },
-    {
-      "fil": "img/foto/2078.jpg",
-      "fokus": "center 40%"
-    },
-    {
-      "filer": [
-        "img/foto/2163.jpg",
-        "img/foto/2376.jpg",
-        "img/foto/2389.jpg"
-      ]
-    },
-    {
-      "filer": [
-        "img/foto/2214.jpg",
-        "img/foto/2185.jpg",
-        "img/foto/2179.jpg"
-      ]
-    },
-    {
-      "filer": [
-        "img/foto/2173.jpg",
-        "img/foto/2176.jpg",
-        "img/foto/2226.jpg"
-      ]
-    },
-    {
-      "fil": "img/foto/2253.jpg",
-      "fokus": "center 45%"
-    },
-    {
-      "filer": [
-        "img/foto/2422.jpg",
-        "img/foto/2397.jpg",
-        "img/foto/2381.jpg"
-      ]
-    },
-    {
-      "filer": [
-        "img/foto/2243.jpg",
-        "img/foto/2246.jpg",
-        "img/foto/2250.jpg"
-      ]
-    },
-    {
-      "filer": [
-        "img/foto/2091.jpg",
-        "img/foto/2101.jpg",
-        "img/foto/2121.jpg"
-      ]
-    },
-    {
-      "fil": "img/foto/2084.jpg",
-      "fokus": "center 40%"
-    },
-    {
-      "filer": [
-        "img/foto/2045.jpg",
-        "img/foto/2047.jpg",
-        "img/foto/2427.jpg"
-      ]
-    },
-    {
-      "filer": [
-        "img/foto/2117.jpg",
-        "img/foto/2064.jpg",
-        "img/foto/2258.jpg"
-      ]
-    },
-    {
-      "filer": [
-        "img/foto/2228.jpg",
-        "img/foto/2240.jpg",
-        "img/foto/2168.jpg"
-      ]
-    },
-    {
-      "fil": "img/foto/2037.jpg",
-      "fokus": "center 35%"
-    },
-    {
-      "filer": [
-        "img/foto/1968.jpg",
-        "img/foto/1981.jpg",
-        "img/foto/2003.jpg"
-      ]
-    },
-    {
-      "filer": [
-        "img/foto/2006.jpg",
-        "img/foto/2008.jpg",
-        "img/foto/2011.jpg"
-      ]
-    },
-    {
-      "filer": [
-        "img/foto/1987.jpg",
-        "img/foto/1992.jpg",
-        "img/foto/2001.jpg"
-      ]
-    },
-    {
-      "filer": [
-        "img/foto/2015.jpg",
-        "img/foto/2024.jpg",
-        "img/foto/2030.jpg"
-      ]
-    },
-    {
-      "filer": [
-        "img/foto/2022.jpg",
-        "img/foto/2035.jpg",
-        "img/foto/1979.jpg"
-      ]
-    }
-  ],
-  "bildebank": {
-    "farge": [
-      "img/bank/1970.jpg",
-      "img/bank/1972.jpg",
-      "img/bank/1975.jpg",
-      "img/bank/1980.jpg",
-      "img/bank/1990.jpg",
-      "img/bank/1998.jpg",
-      "img/bank/2004.jpg",
-      "img/bank/2012.jpg",
-      "img/bank/2021.jpg",
-      "img/bank/2031.jpg",
-      "img/bank/2036.jpg",
-      "img/bank/2044.jpg",
-      "img/bank/2057.jpg",
-      "img/bank/2075.jpg",
-      "img/bank/2106.jpg",
-      "img/bank/2118.jpg",
-      "img/bank/2125.jpg",
-      "img/bank/2128.jpg",
-      "img/bank/2142.jpg",
-      "img/bank/2149.jpg",
-      "img/bank/2158.jpg",
-      "img/bank/2169.jpg",
-      "img/bank/2172.jpg",
-      "img/bank/2189.jpg",
-      "img/bank/2192.jpg",
-      "img/bank/2198.jpg",
-      "img/bank/2209.jpg",
-      "img/bank/2224.jpg",
-      "img/bank/2227.jpg",
-      "img/bank/2257.jpg",
-      "img/bank/2263.jpg",
-      "img/bank/2270.jpg",
-      "img/bank/2276.jpg",
-      "img/bank/2283.jpg",
-      "img/bank/2289.jpg",
-      "img/bank/2291.jpg",
-      "img/bank/2304.jpg",
-      "img/bank/2321.jpg",
-      "img/bank/2331.jpg",
-      "img/bank/2338.jpg",
-      "img/bank/2345.jpg",
-      "img/bank/2349.jpg",
-      "img/bank/2377.jpg",
-      "img/bank/2410.jpg",
-      "img/bank/2414.jpg",
-      "img/bank/2425.jpg",
-      "img/bank/1995.jpg",
-      "img/bank/2005.jpg",
-      "img/bank/2049.jpg",
-      "img/bank/2052.jpg",
-      "img/bank/2143.jpg",
-      "img/bank/2180.jpg",
-      "img/bank/2230.jpg",
-      "img/bank/2374.jpg",
-      "img/bank/2385.jpg",
-      "img/bank/2408.jpg",
-      "img/bank/2423.jpg"
-    ],
-    "sh": [
-      "img/bank/2061.jpg",
-      "img/bank/2063.jpg",
-      "img/bank/2070.jpg",
-      "img/bank/2086.jpg",
-      "img/bank/2111.jpg",
-      "img/bank/1982.jpg",
-      "img/bank/2014.jpg",
-      "img/bank/2017.jpg",
-      "img/bank/2043.jpg",
-      "img/bank/2066.jpg",
-      "img/bank/2069.jpg",
-      "img/bank/2088.jpg",
-      "img/bank/2129.jpg",
-      "img/bank/2160.jpg",
-      "img/bank/2162.jpg",
-      "img/bank/2178.jpg",
-      "img/bank/2216.jpg",
-      "img/bank/2241.jpg",
-      "img/bank/2242.jpg",
-      "img/bank/2244.jpg",
-      "img/bank/2262.jpg",
-      "img/bank/2264.jpg",
-      "img/bank/2271.jpg",
-      "img/bank/2300.jpg"
-    ],
-    "liggende": [
-      "img/bank/2079.jpg",
-      "img/bank/2085.jpg",
-      "img/bank/2146.jpg",
-      "img/bank/2255.jpg"
-    ]
+  {
+   "fil": "img/foto/2253.jpg",
+   "fokus": "center 45%"
   },
-  "arrangement": {
-    "etikett": "For hele ÆRA-gjengen",
-    "tittel": "Nyttårsbord",
-    "dato": "2027-01-15",
-    "tid": "19.00",
-    "fakta": "Hvor | Stensarmen 16 B\nPris | *Gratis* for alle medlemmer\nMat | Vi sørger for mat og hyggelig samvær\nDrikke | Ta med egen drikke\nPåmelding | I Wondr innen 8. januar"
+  {
+   "filer": [
+    "img/foto/2422.jpg",
+    "img/foto/2397.jpg",
+    "img/foto/2381.jpg"
+   ]
   },
-  "varighet": {
-    "uke": 30,
-    "idag": 20,
-    "imorgen": 16,
-    "medlem": 22,
-    "regler": 45
+  {
+   "filer": [
+    "img/foto/2243.jpg",
+    "img/foto/2246.jpg",
+    "img/foto/2250.jpg"
+   ]
   },
-  "medlemskap": {
-    "etikett": "Medlemskap · slik fungerer det",
-    "tittel": "Tren så mye du *vil*",
-    "kort": [
-      {
-        "navn": "Æra Basic",
-        "pris": "1 265",
-        "info": "8 timer i måneden"
-      },
-      {
-        "navn": "Æra Pro",
-        "pris": "1 540",
-        "info": "12 timer i måneden"
-      },
-      {
-        "navn": "Æra Unlimited",
-        "pris": "1 650",
-        "info": "Ubegrenset trening"
-      }
-    ],
-    "steg": "*Gratis* prøvetime | En vanlig gruppetime sammen med gjengen\nIntrokurs | 12 timer · 3 750 kr · ingen binding\nVelg medlemskap | Basic, Pro eller Unlimited",
-    "fakta": "Timene fylles på fra startdato hver måned\nEkstra time 150 kr i appen\nFrys hele måneder ved behov\nBook og lås opp døra i Wondr"
+  {
+   "filer": [
+    "img/foto/2091.jpg",
+    "img/foto/2101.jpg",
+    "img/foto/2121.jpg"
+   ]
   },
-  "ukeprogram_til": "2026-12-23",
-  "ukeprogram_unntak": [
-    "fredag"
-  ],
-  "okt_titler": {
-    "fredag": "Hyrox"
+  {
+   "fil": "img/foto/2084.jpg",
+   "fokus": "center 40%"
   },
-  "regler": {
-    "etikett": "Trivselsregler",
-    "tittel": "Sånn har vi det på *Æra*",
-    "punkter": "Rene innesko | Rent treningstøy og rene sko inne. Uteskoene står på skohylla.\nTørk og rydd | Tørk bort svette fra benker, matter og utstyr. Rydd på plass.\nDropp parfymen | Noen reagerer på sterke dufter. Vis hensyn.\nKom i god tid | Vær klar når coachen starter økta.\nBook i Wondr | Bookingen åpner 5 dager før. Kan du ikke? Meld deg av tidlig, så får noen andre plassen.\nVenteliste | Følg med i Wondr, og meld deg av ventelista hvis du ikke kan likevel.\nHeie på hverandre | Si hei, gi plass og heie på hverandre. God stemning skaper vi *sammen*."
+  {
+   "filer": [
+    "img/foto/2045.jpg",
+    "img/foto/2047.jpg",
+    "img/foto/2427.jpg"
+   ]
+  },
+  {
+   "filer": [
+    "img/foto/2117.jpg",
+    "img/foto/2064.jpg",
+    "img/foto/2258.jpg"
+   ]
+  },
+  {
+   "filer": [
+    "img/foto/2228.jpg",
+    "img/foto/2240.jpg",
+    "img/foto/2168.jpg"
+   ]
+  },
+  {
+   "fil": "img/foto/2037.jpg",
+   "fokus": "center 35%"
+  },
+  {
+   "filer": [
+    "img/foto/1968.jpg",
+    "img/foto/1981.jpg",
+    "img/foto/2003.jpg"
+   ]
+  },
+  {
+   "filer": [
+    "img/foto/2006.jpg",
+    "img/foto/2008.jpg",
+    "img/foto/2011.jpg"
+   ]
+  },
+  {
+   "filer": [
+    "img/foto/1987.jpg",
+    "img/foto/1992.jpg",
+    "img/foto/2001.jpg"
+   ]
+  },
+  {
+   "filer": [
+    "img/foto/2015.jpg",
+    "img/foto/2024.jpg",
+    "img/foto/2030.jpg"
+   ]
+  },
+  {
+   "filer": [
+    "img/foto/2022.jpg",
+    "img/foto/2035.jpg",
+    "img/foto/1979.jpg"
+   ]
   }
+ ],
+ "bildebank": {
+  "farge": [
+   "img/bank/1970.jpg",
+   "img/bank/1972.jpg",
+   "img/bank/1975.jpg",
+   "img/bank/1980.jpg",
+   "img/bank/1990.jpg",
+   "img/bank/1998.jpg",
+   "img/bank/2004.jpg",
+   "img/bank/2012.jpg",
+   "img/bank/2021.jpg",
+   "img/bank/2031.jpg",
+   "img/bank/2036.jpg",
+   "img/bank/2044.jpg",
+   "img/bank/2057.jpg",
+   "img/bank/2075.jpg",
+   "img/bank/2106.jpg",
+   "img/bank/2118.jpg",
+   "img/bank/2125.jpg",
+   "img/bank/2128.jpg",
+   "img/bank/2142.jpg",
+   "img/bank/2149.jpg",
+   "img/bank/2158.jpg",
+   "img/bank/2169.jpg",
+   "img/bank/2172.jpg",
+   "img/bank/2189.jpg",
+   "img/bank/2192.jpg",
+   "img/bank/2198.jpg",
+   "img/bank/2209.jpg",
+   "img/bank/2224.jpg",
+   "img/bank/2227.jpg",
+   "img/bank/2257.jpg",
+   "img/bank/2263.jpg",
+   "img/bank/2270.jpg",
+   "img/bank/2276.jpg",
+   "img/bank/2283.jpg",
+   "img/bank/2289.jpg",
+   "img/bank/2291.jpg",
+   "img/bank/2304.jpg",
+   "img/bank/2321.jpg",
+   "img/bank/2331.jpg",
+   "img/bank/2338.jpg",
+   "img/bank/2345.jpg",
+   "img/bank/2349.jpg",
+   "img/bank/2377.jpg",
+   "img/bank/2410.jpg",
+   "img/bank/2414.jpg",
+   "img/bank/2425.jpg",
+   "img/bank/1995.jpg",
+   "img/bank/2005.jpg",
+   "img/bank/2049.jpg",
+   "img/bank/2052.jpg",
+   "img/bank/2143.jpg",
+   "img/bank/2180.jpg",
+   "img/bank/2230.jpg",
+   "img/bank/2374.jpg",
+   "img/bank/2385.jpg",
+   "img/bank/2408.jpg",
+   "img/bank/2423.jpg"
+  ],
+  "sh": [
+   "img/bank/2061.jpg",
+   "img/bank/2063.jpg",
+   "img/bank/2070.jpg",
+   "img/bank/2086.jpg",
+   "img/bank/2111.jpg",
+   "img/bank/1982.jpg",
+   "img/bank/2014.jpg",
+   "img/bank/2017.jpg",
+   "img/bank/2043.jpg",
+   "img/bank/2066.jpg",
+   "img/bank/2069.jpg",
+   "img/bank/2088.jpg",
+   "img/bank/2129.jpg",
+   "img/bank/2160.jpg",
+   "img/bank/2162.jpg",
+   "img/bank/2178.jpg",
+   "img/bank/2216.jpg",
+   "img/bank/2241.jpg",
+   "img/bank/2242.jpg",
+   "img/bank/2244.jpg",
+   "img/bank/2262.jpg",
+   "img/bank/2264.jpg",
+   "img/bank/2271.jpg",
+   "img/bank/2300.jpg"
+  ],
+  "liggende": [
+   "img/bank/2079.jpg",
+   "img/bank/2085.jpg",
+   "img/bank/2146.jpg",
+   "img/bank/2255.jpg"
+  ]
+ },
+ "arrangement": {
+  "etikett": "For hele ÆRA-gjengen",
+  "tittel": "Nyttårsbord",
+  "dato": "2027-01-15",
+  "tid": "19.00",
+  "fakta": "Hvor | Stensarmen 16 B\nPris | *Gratis* for alle medlemmer\nMat | Vi sørger for mat og hyggelig samvær\nDrikke | Ta med egen drikke\nPåmelding | I Wondr innen 8. januar"
+ },
+ "varighet": {
+  "uke": 30,
+  "idag": 20,
+  "imorgen": 16,
+  "medlem": 22,
+  "regler": 45,
+  "jul": 20
+ },
+ "medlemskap": {
+  "etikett": "Medlemskap · slik fungerer det",
+  "tittel": "Tren så mye du *vil*",
+  "kort": [
+   {
+    "navn": "Æra Basic",
+    "pris": "1 265",
+    "info": "8 timer i måneden"
+   },
+   {
+    "navn": "Æra Pro",
+    "pris": "1 540",
+    "info": "12 timer i måneden"
+   },
+   {
+    "navn": "Æra Unlimited",
+    "pris": "1 650",
+    "info": "Ubegrenset trening"
+   }
+  ],
+  "steg": "*Gratis* prøvetime | En vanlig gruppetime sammen med gjengen\nIntrokurs | 12 timer · 3 750 kr · ingen binding\nVelg medlemskap | Basic, Pro eller Unlimited",
+  "fakta": "Timene fylles på fra startdato hver måned\nEkstra time 150 kr i appen\nFrys hele måneder ved behov\nBook og lås opp døra i Wondr"
+ },
+ "ukeprogram_til": "2026-12-23",
+ "ukeprogram_unntak": [
+  "fredag"
+ ],
+ "okt_titler": {
+  "fredag": "Hyrox"
+ },
+ "regler": {
+  "etikett": "Trivselsregler",
+  "tittel": "Sånn har vi det på *Æra*",
+  "punkter": "Rene innesko | Rent treningstøy og rene sko inne. Uteskoene står på skohylla.\nTørk og rydd | Tørk bort svette fra benker, matter og utstyr. Rydd på plass.\nDropp parfymen | Noen reagerer på sterke dufter. Vis hensyn.\nKom i god tid | Vær klar når coachen starter økta.\nBook i Wondr | Bookingen åpner 5 dager før. Kan du ikke? Meld deg av tidlig, så får noen andre plassen.\nVenteliste | Følg med i Wondr, og meld deg av ventelista hvis du ikke kan likevel.\nHeie på hverandre | Si hei, gi plass og heie på hverandre. God stemning skaper vi *sammen*."
+ },
+ "julegave": {
+  "etikett": "Julegavekort · kun for 50+",
+  "tittel": "Julegaven til den\nsom har alt",
+  "tilbud": "5 treningsøkter for 199 kr",
+  "linjer": "Kjøp i Wondr-appen under «Gavekort»\nTil og med onsdag 23. desember · Kun 30 kort\nFor nye kunder · brukes innen 1. mars 2027",
+  "bilde": "img/jul/gavekort.png",
+  "til": "2026-12-23"
+ }
 }
