@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-13T21:51",
+ "oppdatert": "2026-12-14T06:51",
  "dager": {
   "2026-12-14": [
    {
@@ -33,7 +33,7 @@
     "t": "16:55",
     "n": "Styrke",
     "i": "Silje Skjellaug",
-    "b": 6,
+    "b": 5,
     "p": 16
    },
    {
@@ -53,7 +53,7 @@
     "t": "09:55",
     "n": "Styrke & Kondisjon",
     "i": "Magnus Fjeller",
-    "b": 17,
+    "b": 18,
     "p": 20
    },
    {
@@ -113,7 +113,7 @@
     "t": "09:55",
     "n": "Styrke",
     "i": "Magnus Fjeller",
-    "b": 7,
+    "b": 8,
     "p": 16
    },
    {
@@ -139,15 +139,17 @@
     "t": "09:55",
     "n": "Styrke & Kondisjon",
     "i": "Magnus Fjeller",
-    "b": 14,
-    "p": 16
+    "b": 16,
+    "p": 16,
+    "k": 0,
+    "kp": 5
    },
    {
     "f": "10:15",
     "t": "11:10",
     "n": "Styrke & Kondisjon",
     "i": "Magnus Fjeller",
-    "b": 1,
+    "b": 3,
     "p": 16
    },
    {
@@ -155,7 +157,7 @@
     "t": "16:55",
     "n": "Styrke & Kondisjon",
     "i": "",
-    "b": 3,
+    "b": 6,
     "p": 16
    }
   ],
@@ -246,6 +248,35 @@
     "b": 0,
     "p": 20
    }
+  ],
+  "2026-12-28": [
+   {
+    "f": "09:00",
+    "t": "09:55",
+    "n": "Styrke",
+    "i": "Eivind Park Pettersen",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "10:15",
+    "t": "11:10",
+    "n": "Styrke",
+    "i": "Eivind Park Pettersen",
+    "b": 0,
+    "p": 16
+   }
+  ]
+ },
+ "okt": {
+  "dato": "2026-12-14",
+  "linjer": [
+   "E4MOM FOR 3 ROUNDS",
+   "1. Front Squat x8",
+   "2. Pullups fra stang/TRX x8",
+   "E4MOM FOR 3 ROUNDS",
+   "1. DB Deadlift x8",
+   "2. Floor DB Chest press x8"
   ]
  }
 }
