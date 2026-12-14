@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-14T07:43",
+ "oppdatert": "2026-12-14T07:53",
  "dager": {
   "2026-12-14": [
    {
@@ -25,7 +25,7 @@
     "t": "11:10",
     "n": "Styrke",
     "i": "Magnus Fjeller",
-    "b": 8,
+    "b": 9,
     "p": 16
    },
    {
@@ -53,8 +53,10 @@
     "t": "09:55",
     "n": "Styrke & Kondisjon",
     "i": "Magnus Fjeller",
-    "b": 19,
-    "p": 20
+    "b": 20,
+    "p": 20,
+    "k": 0,
+    "kp": 7
    },
    {
     "f": "17:00",
@@ -113,7 +115,7 @@
     "t": "09:55",
     "n": "Styrke",
     "i": "Magnus Fjeller",
-    "b": 8,
+    "b": 9,
     "p": 16
    },
    {
@@ -149,7 +151,7 @@
     "t": "11:10",
     "n": "Styrke & Kondisjon",
     "i": "Magnus Fjeller",
-    "b": 3,
+    "b": 4,
     "p": 16
    },
    {
