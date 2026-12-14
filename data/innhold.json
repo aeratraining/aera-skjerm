@@ -297,7 +297,8 @@
   "imorgen": 16,
   "medlem": 22,
   "regler": 45,
-  "jul": 20
+  "jul": 20,
+  "juleplan": 25
  },
  "medlemskap": {
   "etikett": "Medlemskap · slik fungerer det",
@@ -341,5 +342,84 @@
   "linjer": "Kjøp i Wondr-appen under «Gavekort»\nTil og med onsdag 23. desember · Kun 30 kort\nFor nye kunder · brukes innen 1. mars 2027",
   "bilde": "img/jul/gavekort.png",
   "til": "2026-12-23"
+ },
+ "juleplan": {
+  "etikett": "Jul 2026 · Tønsberg",
+  "tittel": "Timeplan jul og *nyttår*",
+  "igjen": "Man 04.01 · vanlig timeplan",
+  "vis_fra": "2026-12-14",
+  "vis_til": "2027-01-03",
+  "rader": [
+   {
+    "seksjon": "Jul"
+   },
+   {
+    "fra": "2026-12-22",
+    "dag": "Tir",
+    "dato": "22.12",
+    "tekst": "Vanlig timeplan"
+   },
+   {
+    "fra": "2026-12-23",
+    "dag": "Ons",
+    "dato": "23.12",
+    "tekst": "09:00 · 10:15",
+    "coach": "Magnus"
+   },
+   {
+    "fra": "2026-12-24",
+    "dag": "Tor",
+    "dato": "24.12",
+    "tekst": "09:00 *Nissewod*",
+    "coach": "Marie"
+   },
+   {
+    "fra": "2026-12-25",
+    "til": "2026-12-27",
+    "dag": "Fre–søn",
+    "dato": "25.–27.12",
+    "tekst": "Stengt",
+    "stengt": true
+   },
+   {
+    "seksjon": "Romjul og nyttår"
+   },
+   {
+    "fra": "2026-12-28",
+    "dag": "Man",
+    "dato": "28.12",
+    "tekst": "09:00",
+    "coach": "Johnny"
+   },
+   {
+    "fra": "2026-12-29",
+    "dag": "Tir",
+    "dato": "29.12",
+    "tekst": "09:00",
+    "coach": "Marie"
+   },
+   {
+    "fra": "2026-12-30",
+    "dag": "Ons",
+    "dato": "30.12",
+    "tekst": "09:00",
+    "coach": "Anders"
+   },
+   {
+    "fra": "2026-12-31",
+    "dag": "Tor",
+    "dato": "31.12",
+    "tekst": "09:00",
+    "coach": "Johnny"
+   },
+   {
+    "fra": "2027-01-01",
+    "til": "2027-01-03",
+    "dag": "Fre–søn",
+    "dato": "01.–03.01",
+    "tekst": "Stengt",
+    "stengt": true
+   }
+  ]
  }
 }
