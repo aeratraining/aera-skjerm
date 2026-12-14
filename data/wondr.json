@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-14T07:53",
+ "oppdatert": "2026-12-14T08:03",
  "dager": {
   "2026-12-14": [
    {
@@ -105,7 +105,7 @@
     "t": "18:10",
     "n": "Balanse & Eksplosivitet",
     "i": "Eivind Park Pettersen",
-    "b": 5,
+    "b": 6,
     "p": 16
    }
   ],
@@ -143,7 +143,7 @@
     "i": "Magnus Fjeller",
     "b": 16,
     "p": 16,
-    "k": 0,
+    "k": 1,
     "kp": 5
    },
    {
@@ -151,7 +151,7 @@
     "t": "11:10",
     "n": "Styrke & Kondisjon",
     "i": "Magnus Fjeller",
-    "b": 4,
+    "b": 5,
     "p": 16
    },
    {
