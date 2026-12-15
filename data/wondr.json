@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-15T21:23",
+ "oppdatert": "2026-12-15T21:33",
  "dager": {
   "2026-12-15": [
    {
@@ -33,7 +33,7 @@
     "t": "09:55",
     "n": "Balanse & Eksplosivitet",
     "i": "Magnus Fjeller",
-    "b": 14,
+    "b": 13,
     "p": 16
    },
    {
@@ -67,7 +67,7 @@
     "t": "09:55",
     "n": "Styrke",
     "i": "Magnus Fjeller",
-    "b": 10,
+    "b": 12,
     "p": 16
    },
    {
@@ -95,7 +95,7 @@
     "i": "Magnus Fjeller",
     "b": 16,
     "p": 16,
-    "k": 4,
+    "k": 5,
     "kp": 5
    },
    {
@@ -103,7 +103,7 @@
     "t": "11:10",
     "n": "Styrke & Kondisjon",
     "i": "Magnus Fjeller",
-    "b": 11,
+    "b": 12,
     "p": 16
    },
    {
