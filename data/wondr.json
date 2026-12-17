@@ -1,40 +1,6 @@
 {
- "oppdatert": "2026-12-16T21:56",
+ "oppdatert": "2026-12-17T05:46",
  "dager": {
-  "2026-12-16": [
-   {
-    "f": "09:00",
-    "t": "09:55",
-    "n": "Balanse & Eksplosivitet",
-    "i": "Magnus Fjeller",
-    "b": 12,
-    "p": 16
-   },
-   {
-    "f": "10:15",
-    "t": "11:10",
-    "n": "Balanse & Eksplosivitet",
-    "i": "Magnus Fjeller",
-    "b": 7,
-    "p": 16
-   },
-   {
-    "f": "16:00",
-    "t": "16:55",
-    "n": "Balanse & Eksplosivitet",
-    "i": "Eivind Park Pettersen",
-    "b": 7,
-    "p": 16
-   },
-   {
-    "f": "17:15",
-    "t": "18:10",
-    "n": "Balanse & Eksplosivitet",
-    "i": "Eivind Park Pettersen",
-    "b": 9,
-    "p": 16
-   }
-  ],
   "2026-12-17": [
    {
     "f": "09:00",
@@ -115,7 +81,7 @@
     "t": "16:55",
     "n": "Styrke",
     "i": "Magnus Fjeller",
-    "b": 2,
+    "b": 4,
     "p": 16
    },
    {
@@ -133,7 +99,7 @@
     "t": "09:55",
     "n": "Styrke & Kondisjon",
     "i": "Magnus Fjeller",
-    "b": 0,
+    "b": 1,
     "p": 16
    },
    {
@@ -210,12 +176,27 @@
     "b": 0,
     "p": 14
    }
+  ],
+  "2026-12-31": [
+   {
+    "f": "09:00",
+    "t": "09:55",
+    "n": "Styrke & Kondisjon",
+    "i": "Johnny Eriksen",
+    "b": 0,
+    "p": 20
+   }
   ]
  },
  "okt": {
-  "dato": "2026-12-16",
+  "dato": "2026-12-17",
   "linjer": [
-   "DAGENS ØKT"
+   "E4MOM FOR 3 ROUNDS",
+   "1. Sumo DL x8",
+   "2. TRX Pushups x8",
+   "E4MOM FOR 3 ROUNDS",
+   "1. Barebell Row x8",
+   "2. Dead bug x8"
   ]
  }
 }
