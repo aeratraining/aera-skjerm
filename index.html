@@ -182,6 +182,15 @@ body.idle,body.idle *{cursor:none}
 .jp .rad.forbi{opacity:.3}
 .jp .rad.idag{background:rgba(230,196,162,.10);box-shadow:inset 4px 0 0 var(--mk);padding-left:16px;margin-left:-16px}
 .jp .rad.idag .mono{color:var(--mk)}
+.ms{flex:1;display:grid;gap:56px;min-height:0;margin-top:34px;align-items:start;align-content:start}
+.ms .col{display:flex;flex-direction:column;border-top:3px solid var(--hair);padding-top:26px;min-width:0}
+.ms .col.topp{border-top-color:var(--mk)}
+.ms .num{font-family:Oswald,sans-serif;font-weight:600;font-size:190px;line-height:.82;color:var(--mk);letter-spacing:-.02em}
+.ms .col .mono{color:var(--taupe);font-size:20px;margin:34px 0 22px}
+.ms .nm{font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase;font-size:58px;line-height:1.08;color:var(--lg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms.tett .nm{font-size:46px}
+.ms .mer{font-family:'Roboto Mono',monospace;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);margin-top:10px}
+.msl{font-size:34px;color:var(--taupe);margin:26px 0 0}
 .reise{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 700px;gap:80px;min-height:0}
 .reise .ph{position:relative;overflow:hidden;background:#000}
 .reise .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;filter:saturate(.85) contrast(1.05)}
@@ -220,7 +229,7 @@ function nowO(){var d=new Date();if(!OSLO)return d;try{var o={};OSLO.formatToPar
  return new Date(+o.year,+o.month-1,+o.day,+o.hour%24,+o.minute,+o.second);}catch(e){return d;}}
 
 var S = {"v": 1, "sek": 12, "vis": {"idag": true, "imorgen": true, "okt": true, "beskjed": true, "pagang": true, "budskap": true, "milepael": true, "gratulerer": true, "start": true}, "timeplan": {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "0": ""}, "okt": {"tittel": "", "fokus": "", "a": "", "b": "", "c": ""}, "beskjeder": "", "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.", "gratulerer": {"tittel": "Gratulerer med *dagen*", "navn": ""}, "milepael": {"na": 120, "mal": 150}, "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*", "start": {"tittel": "Kjenner du noen som burde *begynne*?", "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"}};
-S.wondr={};S.felles={};var VERSJON=31;
+S.wondr={};S.felles={};var VERSJON=32;
 var DAYS = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 var MONTHS = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 var HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Æra Skjerm</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Oswald:wght@600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">';
@@ -393,11 +402,18 @@ function sJuleplan(){var J=S.juleplan;if(!J||!J.rader||!J.rader.length)return nu
   h+='<div class="rad'+cl+'"><p class="mono">'+esc(cl===' idag'?'I dag':r.dag)+'</p><span class="dt">'+esc(r.dato)+'</span><span class="h'+(r.stengt?' st':'')+'">'+accent(r.tekst||'')+(r.coach?'<span class="c">med '+esc(r.coach)+'</span>':'')+'</span></div>';});
  return '<p class="mono eye">'+esc(J.etikett||'Jul 2026 · Tønsberg')+'</p><div class="jp"><div class="l"><h1 class="hl">'+accent(J.tittel||'Timeplan')+'</h1>'+
   (J.igjen?'<div class="igjen"><b>'+esc(J.igjen)+'</b><p class="mono">Book i Wondr</p></div>':'')+'</div><div class="r">'+h+'</div></div>';}
+function sMilepaeler(){var c=(S.felles&&S.felles.checkin)||[];if(!c.length)return null;
+ var t=nowO(),lim=dkey(new Date(t.getFullYear(),t.getMonth(),t.getDate()-7));var g={};
+ c.forEach(function(x){if(x.dato<lim)return;var a=+x.antall||50;(g[a]=g[a]||[]);if(g[a].indexOf(x.navn)<0)g[a].push(x.navn);});
+ var ks=Object.keys(g).map(Number).sort(function(a,b){return a-b;});if(!ks.length)return null;var mx=0;ks.forEach(function(k){mx=Math.max(mx,g[k].length);});
+ var max=mx>5?7:5,top=ks[ks.length-1];
+ var cols=ks.map(function(k){var n=g[k],vis=n.slice(0,max),r=n.length-vis.length;return '<div class="col'+(k===top&&ks.length>1?' topp':'')+'"><span class="num">'+k+'</span><p class="mono">timer på Æra</p>'+vis.map(function(x){return '<span class="nm">'+esc(x)+'</span>';}).join('')+(r>0?'<span class="mer">+ '+r+' til</span>':'')+'</div>';}).join('');
+ return '<p class="mono eye">Milepæler · siste 7 dager</p><h1 class="hl" style="font-size:96px;line-height:1">Gratulerer med <span class="acc">milepælen</span></h1><div class="ms'+(mx>5?' tett':'')+'" style="grid-template-columns:repeat('+Math.max(ks.length,2)+',minmax(0,1fr))">'+cols+'</div>';}
 function playlist(){var v=S.vis,L=[];
  if(v.idag)L.push(sIdag); if(v.uke!==false)L.push(sUke); if(v.juleplan!==false)L.push(sJuleplan); if(v.imorgen)L.push(sImorgen); if(v.okt)L.push(sOkt); if(v.julegave!==false)L.push(sJul); if(v.bilder!==false)L.push(sFoto);
  if(v.beskjed)lines(S.beskjeder).forEach(function(l){L.push(function(){return sBeskjed(l);});});
  if(v.arrangement!==false)L.push(sArr); if(v.reise!==false)L.push(sReise); if(v.pagang)L.push(sPagang); if(v.budskap)L.push(sBudskap); if(v.bilder!==false)L.push(sFoto); if(v.milepael)L.push(sMilepael);
- if(v.gratulerer)L.push(sGrat); if(v.bilder!==false)L.push(sFoto); if(v.checkin!==false)L.push(sCheckin); if(v.checkin!==false)L.push(sCheckin25); if(v.regler!==false)L.push(sRegler); if(v.julegave!==false)L.push(sJul); if(v.start)L.push(sStart); if(v.medlemskap!==false)L.push(sMedlem); if(v.bilder!==false)L.push(sFoto);
+ if(v.gratulerer)L.push(sGrat); if(v.bilder!==false)L.push(sFoto); if(v.checkin!==false)L.push(sMilepaeler); if(v.regler!==false)L.push(sRegler); if(v.julegave!==false)L.push(sJul); if(v.start)L.push(sStart); if(v.medlemskap!==false)L.push(sMedlem); if(v.bilder!==false)L.push(sFoto);
  return L;}
 
 var pos=-1, timer=null, cur=null;
