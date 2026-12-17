@@ -220,7 +220,7 @@ function nowO(){var d=new Date();if(!OSLO)return d;try{var o={};OSLO.formatToPar
  return new Date(+o.year,+o.month-1,+o.day,+o.hour%24,+o.minute,+o.second);}catch(e){return d;}}
 
 var S = {"v": 1, "sek": 12, "vis": {"idag": true, "imorgen": true, "okt": true, "beskjed": true, "pagang": true, "budskap": true, "milepael": true, "gratulerer": true, "start": true}, "timeplan": {"1": "", "2": "", "3": "", "4": "", "5": "", "6": "", "0": ""}, "okt": {"tittel": "", "fokus": "", "a": "", "b": "", "c": ""}, "beskjeder": "", "pagang": "13.–20. mars 2027 | Treningsreise Gran Canaria | Monte Feliz · Playitas. Fra 18 395 kr. Påmelding innen 13. januar.", "gratulerer": {"tittel": "Gratulerer med *dagen*", "navn": ""}, "milepael": {"na": 120, "mal": 150}, "budskap": "Det er aldri for *sent*\nDet er ikke alderen – det er *inaktivitet*\nSterk i *alle* aldre\nAlle starter *likt*", "start": {"tittel": "Kjenner du noen som burde *begynne*?", "fakta": "Introkurs | 12 timer · 3 750 kr\nBinding | Ingen\nGaranti | Fornøydhetsgaranti\nBooking | Wondr-appen · aeratonsberg.com"}};
-S.wondr={};S.felles={};var VERSJON=30;
+S.wondr={};S.felles={};var VERSJON=31;
 var DAYS = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
 var MONTHS = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
 var HEAD = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Æra Skjerm</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Oswald:wght@600&family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@500&display=swap">';
@@ -330,11 +330,13 @@ function sStart(){var f=lines(S.start.fakta);if(!S.start.tittel&&!f.length)retur
  return '<p class="mono eye">Slik starter du</p><div class="big" style="justify-content:flex-start"><h1 class="hl" style="font-size:104px">'+accent(S.start.tittel)+'</h1><div class="facts">'+f.map(function(l){var p=parts(l);
   return '<div class="fr"><p class="mono">'+esc(p[0])+'</p><b>'+accent(p.slice(1).join(' · '))+'</b></div>';}).join('')+'</div></div>';}
 
-function sCheckin(){var c=(S.felles&&S.felles.checkin)||[];if(!c.length)return null;
+function ckSlide(ant,tekst){var c=(S.felles&&S.felles.checkin)||[];if(!c.length)return null;
  var t=nowO(),lim=dkey(new Date(t.getFullYear(),t.getMonth(),t.getDate()-7));
- var n=[];c.forEach(function(x){if(x.dato>=lim&&n.indexOf(x.navn)<0)n.push(x.navn);});if(!n.length)return null;n=n.slice(0,10);
+ var n=[];c.forEach(function(x){if((+x.antall||50)===ant&&x.dato>=lim&&n.indexOf(x.navn)<0)n.push(x.navn);});if(!n.length)return null;n=n.slice(0,10);
  var fs=n.length>6?96:120;
- return '<p class="mono eye">Milepæl · siste 7 dager</p><div class="big" style="justify-content:flex-start"><h1 class="hl" style="font-size:150px"><span class="acc">50</span> timer på Æra</h1><div class="names">'+n.map(function(x){return '<span class="hl" style="font-size:'+fs+'px">'+esc(x)+'</span>';}).join('<span class="hl" style="font-size:'+fs+'px;color:var(--mk)">·</span>')+'</div><p class="b" style="font-size:38px;color:var(--taupe);margin-top:56px">Femti ganger møtt opp. Det er det som gjør deg sterk.</p></div>';}
+ return '<p class="mono eye">Milepæl · siste 7 dager</p><div class="big" style="justify-content:flex-start"><h1 class="hl" style="font-size:150px"><span class="acc">'+ant+'</span> timer på Æra</h1><div class="names">'+n.map(function(x){return '<span class="hl" style="font-size:'+fs+'px">'+esc(x)+'</span>';}).join('<span class="hl" style="font-size:'+fs+'px;color:var(--mk)">·</span>')+'</div><p class="b" style="font-size:38px;color:var(--taupe);margin-top:56px">'+esc(tekst)+'</p></div>';}
+function sCheckin(){return ckSlide(50,'Femti ganger møtt opp. Det er det som gjør deg sterk.');}
+function sCheckin25(){return ckSlide(25,'Tjuefem ganger møtt opp. Nå er det blitt en vane.');}
 function sReise(){var r=S.reise;if(!r||!r.tittel)return null;var f=lines(r.fakta);
  return '<p class="mono eye">'+esc(r.etikett||'Treningsreise')+'</p><div class="reise"><div><h1 class="hl t">'+accent(r.tittel)+'</h1><div class="facts">'+f.map(function(l){var p=parts(l);
   return '<div class="fr"><p class="mono">'+esc(p[0])+'</p><b>'+esc(p.slice(1).join(' · '))+'</b></div>';}).join('')+'</div></div>'+
@@ -395,7 +397,7 @@ function playlist(){var v=S.vis,L=[];
  if(v.idag)L.push(sIdag); if(v.uke!==false)L.push(sUke); if(v.juleplan!==false)L.push(sJuleplan); if(v.imorgen)L.push(sImorgen); if(v.okt)L.push(sOkt); if(v.julegave!==false)L.push(sJul); if(v.bilder!==false)L.push(sFoto);
  if(v.beskjed)lines(S.beskjeder).forEach(function(l){L.push(function(){return sBeskjed(l);});});
  if(v.arrangement!==false)L.push(sArr); if(v.reise!==false)L.push(sReise); if(v.pagang)L.push(sPagang); if(v.budskap)L.push(sBudskap); if(v.bilder!==false)L.push(sFoto); if(v.milepael)L.push(sMilepael);
- if(v.gratulerer)L.push(sGrat); if(v.bilder!==false)L.push(sFoto); if(v.checkin!==false)L.push(sCheckin); if(v.regler!==false)L.push(sRegler); if(v.julegave!==false)L.push(sJul); if(v.start)L.push(sStart); if(v.medlemskap!==false)L.push(sMedlem); if(v.bilder!==false)L.push(sFoto);
+ if(v.gratulerer)L.push(sGrat); if(v.bilder!==false)L.push(sFoto); if(v.checkin!==false)L.push(sCheckin); if(v.checkin!==false)L.push(sCheckin25); if(v.regler!==false)L.push(sRegler); if(v.julegave!==false)L.push(sJul); if(v.start)L.push(sStart); if(v.medlemskap!==false)L.push(sMedlem); if(v.bilder!==false)L.push(sFoto);
  return L;}
 
 var pos=-1, timer=null, cur=null;
