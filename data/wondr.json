@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-18T08:23",
+ "oppdatert": "2026-12-18T08:33",
  "dager": {
   "2026-12-18": [
    {
@@ -15,7 +15,7 @@
     "t": "11:10",
     "n": "Styrke & Kondisjon",
     "i": "Magnus Fjeller",
-    "b": 13,
+    "b": 12,
     "p": 16
    },
    {
@@ -35,7 +35,7 @@
     "t": "08:40",
     "n": "Styrke",
     "i": "Magnus Fjeller",
-    "b": 3,
+    "b": 4,
     "p": 14
    },
    {
@@ -53,7 +53,7 @@
     "t": "11:10",
     "n": "Styrke",
     "i": "Magnus Fjeller",
-    "b": 8,
+    "b": 9,
     "p": 16
    },
    {
@@ -81,7 +81,7 @@
     "i": "Magnus Fjeller",
     "b": 16,
     "p": 16,
-    "k": 2,
+    "k": 3,
     "kp": 5
    },
    {
@@ -107,15 +107,17 @@
     "t": "09:55",
     "n": "Balanse & Eksplosivitet",
     "i": "Magnus Fjeller",
-    "b": 13,
-    "p": 14
+    "b": 14,
+    "p": 14,
+    "k": 0,
+    "kp": 7
    },
    {
     "f": "10:15",
     "t": "11:10",
     "n": "Balanse & Eksplosivitet",
     "i": "Magnus Fjeller",
-    "b": 1,
+    "b": 2,
     "p": 14
    }
   ],
@@ -125,7 +127,7 @@
     "t": "09:55",
     "n": "Team",
     "i": "Marie Eikemo Larsen",
-    "b": 5,
+    "b": 6,
     "p": 20
    }
   ],
