@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-16T11:46",
+ "oppdatert": "2026-12-21T11:46",
  "checkin": [
   {
    "navn": "Hege",
@@ -45,6 +45,10 @@
   }
  ],
  "bursdag": [
+  {
+   "navn": "Walter",
+   "dato": "2026-12-21"
+  },
   {
    "navn": "Jan",
    "dato": "2026-12-16"
