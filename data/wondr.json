@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-22T20:41",
+ "oppdatert": "2026-12-22T20:51",
  "dager": {
   "2026-12-22": [
    {
@@ -65,7 +65,7 @@
     "i": "Johnny Eriksen",
     "b": 20,
     "p": 20,
-    "k": 0,
+    "k": 1,
     "kp": 7
    }
   ],
@@ -75,7 +75,7 @@
     "t": "09:55",
     "n": "Styrke & Kondisjon",
     "i": "Marie Eikemo Larsen",
-    "b": 12,
+    "b": 13,
     "p": 24
    }
   ],
