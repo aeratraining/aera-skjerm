@@ -1,6 +1,12 @@
 {
- "oppdatert": "2026-12-21T11:46",
+ "oppdatert": "2026-12-23T11:46",
  "checkin": [
+  {
+   "navn": "Bente",
+   "dato": "2026-12-23",
+   "antall": 100,
+   "varslet": true
+  },
   {
    "navn": "Hege",
    "dato": "2026-12-09",
