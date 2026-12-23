@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-23T14:09",
+ "oppdatert": "2026-12-23T14:19",
  "dager": {
   "2026-12-23": [
    {
@@ -39,7 +39,7 @@
     "i": "Johnny Eriksen",
     "b": 20,
     "p": 20,
-    "k": 5,
+    "k": 6,
     "kp": 7
    }
   ],
@@ -49,7 +49,7 @@
     "t": "09:55",
     "n": "Styrke & Kondisjon",
     "i": "Marie Eikemo Larsen",
-    "b": 21,
+    "b": 22,
     "p": 24
    }
   ],
@@ -59,7 +59,7 @@
     "t": "09:55",
     "n": "Balanse & Eksplosivitet",
     "i": "Anders Carter",
-    "b": 7,
+    "b": 8,
     "p": 16
    }
   ],
