@@ -1,32 +1,6 @@
 {
- "oppdatert": "2026-12-22T21:53",
+ "oppdatert": "2026-12-23T05:53",
  "dager": {
-  "2026-12-22": [
-   {
-    "f": "09:00",
-    "t": "09:55",
-    "n": "Styrke & Kondisjon",
-    "i": "Magnus Fjeller",
-    "b": 17,
-    "p": 24
-   },
-   {
-    "f": "17:00",
-    "t": "17:55",
-    "n": "Styrke & Kondisjon",
-    "i": "Johnny Eriksen",
-    "b": 6,
-    "p": 16
-   },
-   {
-    "f": "18:15",
-    "t": "19:10",
-    "n": "Styrke & Kondisjon",
-    "i": "Johnny Eriksen",
-    "b": 3,
-    "p": 16
-   }
-  ],
   "2026-12-23": [
    {
     "f": "09:00",
@@ -35,7 +9,7 @@
     "i": "Magnus Fjeller",
     "b": 18,
     "p": 18,
-    "k": 1,
+    "k": 0,
     "kp": 7
    },
    {
@@ -43,7 +17,7 @@
     "t": "11:10",
     "n": "Balanse & Eksplosivitet",
     "i": "Magnus Fjeller",
-    "b": 16,
+    "b": 11,
     "p": 18
    }
   ],
@@ -65,7 +39,7 @@
     "i": "Johnny Eriksen",
     "b": 20,
     "p": 20,
-    "k": 1,
+    "k": 3,
     "kp": 7
    }
   ],
@@ -75,7 +49,7 @@
     "t": "09:55",
     "n": "Styrke & Kondisjon",
     "i": "Marie Eikemo Larsen",
-    "b": 13,
+    "b": 15,
     "p": 24
    }
   ],
@@ -85,7 +59,7 @@
     "t": "09:55",
     "n": "Balanse & Eksplosivitet",
     "i": "Anders Carter",
-    "b": 0,
+    "b": 1,
     "p": 16
    }
   ],
@@ -156,6 +130,40 @@
     "n": "Styrke & Kondisjon",
     "i": "Johnny Eriksen",
     "b": 0,
+    "p": 16
+   }
+  ],
+  "2027-01-06": [
+   {
+    "f": "09:00",
+    "t": "09:55",
+    "n": "Balanse & Eksplosivitet",
+    "i": "Magnus Fjeller",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "10:15",
+    "t": "11:10",
+    "n": "Balanse & Eksplosivitet",
+    "i": "Magnus Fjeller",
+    "b": 2,
+    "p": 16
+   },
+   {
+    "f": "16:00",
+    "t": "16:55",
+    "n": "Balanse & Eksplosivitet",
+    "i": "Magnus Fjeller",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "17:15",
+    "t": "18:10",
+    "n": "Balanse & Eksplosivitet",
+    "i": "Magnus Fjeller",
+    "b": 1,
     "p": 16
    }
   ]
