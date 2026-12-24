@@ -1,33 +1,13 @@
 {
- "oppdatert": "2026-12-23T21:55",
+ "oppdatert": "2026-12-24T05:54",
  "dager": {
-  "2026-12-23": [
-   {
-    "f": "09:00",
-    "t": "09:55",
-    "n": "Balanse & Eksplosivitet",
-    "i": "Magnus Fjeller",
-    "b": 18,
-    "p": 18,
-    "k": 0,
-    "kp": 7
-   },
-   {
-    "f": "10:15",
-    "t": "11:10",
-    "n": "Balanse & Eksplosivitet",
-    "i": "Magnus Fjeller",
-    "b": 6,
-    "p": 18
-   }
-  ],
   "2026-12-24": [
    {
     "f": "09:00",
     "t": "09:55",
     "n": "Team",
     "i": "Marie Eikemo Larsen",
-    "b": 13,
+    "b": 12,
     "p": 20
    }
   ],
@@ -39,7 +19,7 @@
     "i": "Johnny Eriksen",
     "b": 20,
     "p": 20,
-    "k": 6,
+    "k": 7,
     "kp": 7
    }
   ],
@@ -59,7 +39,7 @@
     "t": "09:55",
     "n": "Balanse & Eksplosivitet",
     "i": "Anders Carter",
-    "b": 9,
+    "b": 10,
     "p": 16
    }
   ],
@@ -164,6 +144,32 @@
     "n": "Balanse & Eksplosivitet",
     "i": "Magnus Fjeller",
     "b": 1,
+    "p": 16
+   }
+  ],
+  "2027-01-07": [
+   {
+    "f": "09:00",
+    "t": "09:55",
+    "n": "Styrke",
+    "i": "Magnus Fjeller",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "17:00",
+    "t": "17:55",
+    "n": "Styrke",
+    "i": "Johnny Eriksen",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "18:15",
+    "t": "19:10",
+    "n": "Styrke",
+    "i": "Johnny Eriksen",
+    "b": 0,
     "p": 16
    }
   ]
