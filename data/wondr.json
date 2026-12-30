@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-30T07:29",
+ "oppdatert": "2026-12-30T07:40",
  "dager": {
   "2026-12-30": [
    {
@@ -17,17 +17,15 @@
     "t": "09:55",
     "n": "Styrke & Kondisjon",
     "i": "Johnny Eriksen",
-    "b": 24,
-    "p": 24,
-    "k": 0,
-    "kp": 7
+    "b": 23,
+    "p": 24
    },
    {
     "f": "10:15",
     "t": "11:10",
     "n": "Styrke & Kondisjon",
     "i": "Johnny Eriksen",
-    "b": 10,
+    "b": 11,
     "p": 24
    }
   ],
@@ -39,7 +37,7 @@
     "i": "Magnus Fjeller",
     "b": 16,
     "p": 16,
-    "k": 3,
+    "k": 4,
     "kp": 7
    },
    {
@@ -99,7 +97,7 @@
     "t": "09:55",
     "n": "Balanse & Eksplosivitet",
     "i": "Magnus Fjeller",
-    "b": 2,
+    "b": 3,
     "p": 16
    },
    {
