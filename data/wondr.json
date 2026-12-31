@@ -1,23 +1,13 @@
 {
- "oppdatert": "2026-12-30T21:51",
+ "oppdatert": "2026-12-31T05:56",
  "dager": {
-  "2026-12-30": [
-   {
-    "f": "09:00",
-    "t": "09:55",
-    "n": "Balanse & Eksplosivitet",
-    "i": "Anders Carter",
-    "b": 14,
-    "p": 20
-   }
-  ],
   "2026-12-31": [
    {
     "f": "09:00",
     "t": "09:55",
     "n": "Styrke & Kondisjon",
     "i": "Johnny Eriksen",
-    "b": 17,
+    "b": 15,
     "p": 24
    },
    {
@@ -25,7 +15,7 @@
     "t": "11:10",
     "n": "Styrke & Kondisjon",
     "i": "Johnny Eriksen",
-    "b": 11,
+    "b": 12,
     "p": 24
    }
   ],
@@ -125,7 +115,7 @@
     "t": "18:10",
     "n": "Balanse & Eksplosivitet",
     "i": "Magnus Fjeller",
-    "b": 4,
+    "b": 5,
     "p": 16
    }
   ],
@@ -271,6 +261,32 @@
     "t": "18:10",
     "n": "Balanse & Eksplosivitet",
     "i": "Eivind Park Pettersen",
+    "b": 0,
+    "p": 16
+   }
+  ],
+  "2027-01-14": [
+   {
+    "f": "09:00",
+    "t": "09:55",
+    "n": "Styrke",
+    "i": "Magnus Fjeller",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "17:00",
+    "t": "17:55",
+    "n": "Styrke",
+    "i": "Johnny Eriksen",
+    "b": 0,
+    "p": 16
+   },
+   {
+    "f": "18:15",
+    "t": "19:10",
+    "n": "Styrke",
+    "i": "Johnny Eriksen",
     "b": 0,
     "p": 16
    }
