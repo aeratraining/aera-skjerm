@@ -1,6 +1,12 @@
 {
- "oppdatert": "2026-12-30T11:46",
+ "oppdatert": "2027-01-01T12:54",
  "checkin": [
+  {
+   "navn": "Lillian",
+   "dato": "2026-12-31",
+   "antall": 25,
+   "varslet": true
+  },
   {
    "navn": "Hanne",
    "dato": "2026-12-30",
@@ -69,6 +75,18 @@
   }
  ],
  "bursdag": [
+  {
+   "navn": "Hilde",
+   "dato": "2027-01-01"
+  },
+  {
+   "navn": "Leif Thore",
+   "dato": "2027-01-01"
+  },
+  {
+   "navn": "Freddy",
+   "dato": "2027-01-01"
+  },
   {
    "navn": "Hanne",
    "dato": "2026-12-30"
