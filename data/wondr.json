@@ -1,5 +1,5 @@
 {
- "oppdatert": "2027-01-01T21:12",
+ "oppdatert": "2027-01-01T21:23",
  "dager": {
   "2027-01-04": [
    {
@@ -39,7 +39,7 @@
     "i": "Magnus Fjeller",
     "b": 16,
     "p": 16,
-    "k": 1,
+    "k": 0,
     "kp": 5
    }
   ],
@@ -101,7 +101,7 @@
     "t": "18:10",
     "n": "Balanse & Eksplosivitet",
     "i": "Magnus Fjeller",
-    "b": 11,
+    "b": 12,
     "p": 16
    }
   ],
